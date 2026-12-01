@@ -23,6 +23,7 @@ interface ProjectDetailPageProps {
 
 const PROJECT_LIVE_URLS: Record<string, string> = {
   'specialist-portfolio': 'https://elizaveta-portfolio-beta.vercel.app/',
+  'liza-ilya-diaries': 'https://lizailyaportfolio.vercel.app/',
 };
 
 const cosmicStars = [

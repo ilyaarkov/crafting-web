@@ -18,6 +18,18 @@ export const PROJECTS_DATA: Record<string, ProjectMeta> = {
     ],
     mockupDomain: 'portfolio.expert.ru',
   },
+  'liza-ilya-diaries': {
+    id: 'liza-ilya-diaries',
+    previewImage: '/projects/liza-ilya/hero.webp',
+    screens: [
+      '/projects/liza-ilya/hero.webp',
+      '/projects/liza-ilya/work.webp',
+      '/projects/liza-ilya/services.webp',
+      '/projects/liza-ilya/about.webp',
+      '/projects/liza-ilya/contact.webp',
+    ],
+    mockupDomain: 'lizailyaportfolio.vercel.app',
+  },
   'nonprofit-redesign': {
     id: 'nonprofit-redesign',
     previewImage: '/projects/nonprofit.webp',

@@ -30,6 +30,11 @@ export const ROUTE_SEO: Record<string, { title: string; description: string; ogI
     description: 'Персональный сайт-портфолио: услуги, опыт, проекты и контакты в одном месте.',
 
   },
+  '/portfolio/liza-ilya-diaries': {
+    title: 'Liza & Ilya Diaries – Илья Арьков',
+    description: 'Сайт-портфолио для пары UGC и lifestyle-креаторов Liza & Ilya Diaries.',
+    ogImage: '/projects/liza-ilya/hero.webp',
+  },
   '/portfolio/nonprofit-redesign': {
     title: 'Редизайн сайта некоммерческой организации – Илья Арьков',
     description: 'Редизайн сайта некоммерческой организации с ясной структурой и удобной навигацией.',
