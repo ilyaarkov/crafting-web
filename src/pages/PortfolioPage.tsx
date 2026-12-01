@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Globe,
-  Briefcase,
   Layers,
   Smartphone,
   UserCheck,
@@ -147,10 +146,6 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24 relative z-10">
           {/* Верхний заголовочный блок */}
           <div className="max-w-3xl mb-12 sm:mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-950/30 text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-4">
-              <Briefcase className="w-3.5 h-3.5" />
-              <span>{t.projects.preTitle}</span>
-            </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
               {t.projects.title}
             </h1>

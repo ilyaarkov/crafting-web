@@ -728,7 +728,6 @@ export const translations: Record<Language, Translations> = {
         },
         {
           id: 'liza-ilya-diaries',
-          tag: 'UGC и lifestyle-контент',
           title: 'Сайт-портфолио Liza & Ilya Diaries',
           description: 'Сайт для пары UGC- и lifestyle-креаторов: видеоработы, форматы сотрудничества и прямой путь к заявке.',
           p2: '',
@@ -1375,7 +1374,6 @@ export const translations: Record<Language, Translations> = {
         },
         {
           id: 'liza-ilya-diaries',
-          tag: 'Couple UGC & lifestyle',
           title: 'Liza & Ilya Diaries Portfolio',
           description: 'A website for a couple of UGC and lifestyle creators: video work, collaboration formats, and a direct path to an enquiry.',
           p2: '',
