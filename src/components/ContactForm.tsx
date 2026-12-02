@@ -42,7 +42,7 @@ export const ContactForm: React.FC = () => {
   const [validationAttempted, setValidationAttempted] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileError, setTurnstileError] = useState(false);
-  const [turnstileContainer, setTurnstileContainer] = React.useState<HTMLDivElement | null>(null);
+  const [turnstileContainer, setTurnstileContainer] = useState<HTMLDivElement | null>(null);
   const turnstileWidgetId = useRef<string | null>(null);
 
   useEffect(() => {
@@ -156,7 +156,6 @@ export const ContactForm: React.FC = () => {
       }
 
       setSubmitted(true);
-      setConsentGiven(false);
       setValidationAttempted(false);
       setName('');
       setContact('');
@@ -164,11 +163,12 @@ export const ContactForm: React.FC = () => {
       setMessage('');
       setSiteType('');
       setTurnstileToken(null);
-      if (turnstileWidgetId.current) window.turnstile?.reset(turnstileWidgetId.current);
+      setConsentGiven(false);
+      if (turnstileWidgetId.current) {
+        window.turnstile?.reset(turnstileWidgetId.current);
+      }
     } catch {
       setError(t.contact.form.errorMessage);
-      setTurnstileToken(null);
-      if (turnstileWidgetId.current) window.turnstile?.reset(turnstileWidgetId.current);
     } finally {
       window.clearTimeout(requestTimeout);
       setLoading(false);
@@ -201,11 +201,9 @@ export const ContactForm: React.FC = () => {
 
   return (
     <section id="contact" className="py-20 lg:py-32 relative bg-site z-10">
-      <div className="absolute top-1/2 right-1/4 w-[500px] h-[400px] bg-cyan-600/10 blur-[130px] rounded-full pointer-events-none -z-10" />
-
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-14">
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
+          <h2 className="text-2xl sm:text-4xl font-medium text-white tracking-tight leading-tight mb-4">
             {renderContactTitle(t.contact.title)}
           </h2>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto [text-wrap:balance]">
@@ -213,10 +211,15 @@ export const ContactForm: React.FC = () => {
           </p>
         </div>
 
-        <div className="glass-panel rounded-3xl p-6 sm:p-10 border border-white/10 max-w-3xl mx-auto shadow-2xl relative">
+        <div className="rounded-2xl p-6 sm:p-8 border border-white/10 bg-white/5 max-w-3xl mx-auto">
+          <div className="text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-6 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-cyan-400" />
+            <span>{t.contact.form.siteTypeLabel || 'Submit project'}</span>
+          </div>
+
           {submitted ? (
             <div
-              className="py-12 text-center animate-in fade-in duration-300"
+              className="py-12 text-center"
               role="status"
               aria-live="polite"
               aria-atomic="true"
@@ -224,7 +227,7 @@ export const ContactForm: React.FC = () => {
               <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mx-auto mb-4">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h3 className="text-2xl font-bold text-white mb-2">
+              <h3 className="text-2xl font-semibold text-white mb-2">
                 {t.contact.form.successTitle}
               </h3>
               <p className="text-slate-300 text-base max-w-md mx-auto mb-6">
@@ -254,7 +257,7 @@ export const ContactForm: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                  <label htmlFor="contact-name" className="block text-xs font-medium text-slate-300 mb-2">
                     {t.contact.form.nameLabel} <span className="text-cyan-400">*</span>
                   </label>
                   <input
@@ -272,12 +275,12 @@ export const ContactForm: React.FC = () => {
                       setValidationAttempted(false);
                     }}
                     placeholder={t.contact.form.namePlaceholder}
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400 focus:outline-none text-white text-base sm:text-sm placeholder:text-slate-500 transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-cyan-400 focus:outline-none text-white text-base sm:text-sm placeholder:text-slate-500 transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="contact-target" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                  <label htmlFor="contact-target" className="block text-xs font-medium text-slate-300 mb-2">
                     {t.contact.form.contactLabel} <span className="text-cyan-400">*</span>
                   </label>
                   <input
@@ -294,25 +297,21 @@ export const ContactForm: React.FC = () => {
                       setValidationAttempted(false);
                     }}
                     placeholder={t.contact.form.contactPlaceholder}
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400 focus:outline-none text-white text-base sm:text-sm placeholder:text-slate-500 transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-cyan-400 focus:outline-none text-white text-base sm:text-sm placeholder:text-slate-500 transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="site-type" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                <label htmlFor="site-type" className="block text-xs font-medium text-slate-300 mb-2">
                   {t.contact.form.siteTypeLabel} <span className="text-cyan-400">*</span>
                 </label>
                 <select
                   id="site-type"
                   required
                   value={siteType}
-                  onChange={(e) => {
-                    setSiteType(e.target.value);
-                    setError(null);
-                    setValidationAttempted(false);
-                  }}
-                  className="w-full px-4 py-3 rounded-xl bg-site-raised border border-white/10 focus:border-cyan-400 focus:outline-none text-white text-base sm:text-sm transition-colors cursor-pointer"
+                  onChange={(e) => setSiteType(e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-cyan-400 focus:outline-none text-white text-base sm:text-sm transition-colors cursor-pointer"
                 >
                   <option value="">{t.contact.form.siteTypePlaceholder}</option>
                   {t.contact.form.siteTypes.map((type) => (
@@ -324,7 +323,7 @@ export const ContactForm: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="project-url" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                <label htmlFor="project-url" className="block text-xs font-medium text-slate-300 mb-2">
                   {t.contact.form.projectUrlLabel}
                 </label>
                 <input
@@ -341,12 +340,12 @@ export const ContactForm: React.FC = () => {
                     setError(null);
                   }}
                   placeholder={t.contact.form.projectUrlPlaceholder}
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400 focus:outline-none text-white text-base sm:text-sm placeholder:text-slate-500 transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-cyan-400 focus:outline-none text-white text-base sm:text-sm placeholder:text-slate-500 transition-colors"
                 />
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                <label htmlFor="contact-message" className="block text-xs font-medium text-slate-300 mb-2">
                   {t.contact.form.messageLabel}
                 </label>
                 <textarea
@@ -359,72 +358,36 @@ export const ContactForm: React.FC = () => {
                     setError(null);
                   }}
                   placeholder={t.contact.form.messagePlaceholder}
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400 focus:outline-none text-white text-base sm:text-sm placeholder:text-slate-500 transition-colors resize-y"
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-cyan-400 focus:outline-none text-white text-base sm:text-sm placeholder:text-slate-500 transition-colors resize-y"
                 />
               </div>
 
-              <div>
-                {!turnstileSiteKey ? (
-                  <p role="alert" className="text-sm text-amber-300">
-                    {lang === 'ru'
-                      ? 'Отправка формы временно недоступна: Turnstile не настроен.'
-                      : 'Form submission is unavailable until Turnstile is configured.'}
-                  </p>
-                ) : (
-                  <>
-                    <div ref={setTurnstileContainer} />
-                    {turnstileError && (
-                      <p role="alert" className="mt-2 text-sm text-rose-300">
-                        {lang === 'ru'
-                          ? 'Не удалось загрузить проверку. Обновите страницу и попробуйте снова.'
-                          : 'Verification could not load. Refresh the page and try again.'}
-                      </p>
-                    )}
-                  </>
-                )}
-              </div>
+              <div ref={setTurnstileContainer} id="turnstile-container" className="w-full" />
 
               <div className="text-xs leading-5 text-white/60">
                 <label htmlFor="contact-consent" className="flex min-h-11 cursor-pointer items-start gap-3 py-2">
                   <span className="relative flex h-5 w-5 shrink-0 items-center justify-center">
                     <input
                       id="contact-consent"
-                      name="consent"
                       type="checkbox"
                       required
-                      checked={consentGiven}
-                      disabled={loading}
-                      onChange={(event) => {
-                        setConsentGiven(event.target.checked);
-                        setError(null);
-                      }}
-                      aria-invalid={validationAttempted && !consentGiven}
-                      aria-describedby={validationAttempted && !consentGiven ? 'contact-consent-error' : undefined}
+                      aria-invalid={!consentGiven && validationAttempted}
                       className="peer h-5 w-5 appearance-none rounded border border-slate-400 bg-white/[0.04] checked:border-cyan-300 checked:bg-cyan-300/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300 disabled:cursor-wait"
+                      name="consent"
+                      checked={consentGiven}
+                      onChange={() => setConsentGiven((prev) => !prev)}
                     />
-                    <Check aria-hidden="true" className="pointer-events-none absolute h-3.5 w-3.5 text-cyan-300 opacity-0 peer-checked:opacity-100" strokeWidth={2.5} />
+                    <Check className="lucide lucide-check pointer-events-none absolute h-3.5 w-3.5 text-cyan-300 opacity-0 peer-checked:opacity-100" aria-hidden="true" />
                   </span>
-                  <span>
-                    {consentText.labelPrefix}
-                    <a href={CONSENT_PATH} target="_blank" rel="noopener noreferrer" aria-label={`${consentText.consentLink} (${consentText.newTab})`} className="underline decoration-white/25 underline-offset-2 hover:text-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
-                      {consentText.consentLink}
-                    </a>
-                    {consentText.labelConnector}
-                    <a href="/policy" target="_blank" rel="noopener noreferrer" aria-label={`${consentText.policyLink} (${consentText.newTab})`} className="underline decoration-white/25 underline-offset-2 hover:text-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
-                      {consentText.policyLink}
-                    </a>
-                  </span>
+                  <span>Я даю <a href="/consent" target="_blank" rel="noopener noreferrer" aria-label="согласие на обработку персональных данных (откроется в новой вкладке)" className="underline decoration-white/25 underline-offset-2 hover:text-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">согласие на обработку персональных данных</a> и принимаю <a href="/policy" target="_blank" rel="noopener noreferrer" aria-label="политику конфиденциальности (откроется в новой вкладке)" className="underline decoration-white/25 underline-offset-2 hover:text-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">политику конфиденциальности</a></span>
                 </label>
-                {validationAttempted && !consentGiven && (
-                  <p id="contact-consent-error" className="ml-8 mt-1 text-rose-300">{consentText.required}</p>
-                )}
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
                 aria-busy={loading}
-                className="w-full min-h-11 py-4 px-6 rounded-full font-semibold text-slate-950 bg-gradient-to-r from-cyan-300 via-cyan-400 to-sky-400 hover:from-cyan-200 hover:to-sky-300 shadow-xl shadow-cyan-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 text-sm sm:text-base font-bold"
+                className="w-full min-h-11 py-4 px-6 rounded-full font-semibold text-slate-950 bg-cyan-400 hover:bg-cyan-300 transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 text-sm sm:text-base"
               >
                 {loading ? (
                   <span>{t.contact.form.submittingBtn}</span>

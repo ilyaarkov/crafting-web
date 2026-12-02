@@ -1,26 +1,24 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { Send, Mail, Shield, Code2 } from 'lucide-react';
-import { useNavigate } from 'react-router';
-import { personalDataConsent } from '../data/personalDataConsent';
+import { Send, Mail, Code2, Shield } from 'lucide-react';
 
 export const Footer: React.FC = () => {
-  const { t, lang } = useLanguage();
-  const navigate = useNavigate();
+  const { t } = useLanguage();
 
   const handleTechStackClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    navigate('/techstack');
+    window.history.pushState({}, '', '/techstack');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   return (
     <footer className="py-14 lg:py-20 border-t border-white/10 relative bg-[#040609]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-12">
-          {/* Brand info */}
           <div className="max-w-md">
             <div className="mb-3">
-              <span className="text-xl font-bold text-white tracking-tight">
+              <span className="text-xl font-semibold text-white tracking-tight">
                 {t.footer.name}
               </span>
             </div>
@@ -29,7 +27,6 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          {/* Social and Action Links */}
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm text-slate-300">
             <a
               href="https://t.me/ilyaarkovdotcom"
@@ -49,13 +46,12 @@ export const Footer: React.FC = () => {
               <span>{t.footer.email}</span>
             </a>
 
-            {/* Ссылка на отдельную страницу стека технологий /techstack */}
             <a
               href="/techstack"
               onClick={handleTechStackClick}
-              className="flex items-center gap-1.5 text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer group"
+              className="flex items-center gap-1.5 text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer"
             >
-              <Code2 className="w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform" />
+              <Code2 className="w-4 h-4 text-cyan-400" />
               <span>{t.footer.techStack}</span>
             </a>
 
@@ -66,15 +62,14 @@ export const Footer: React.FC = () => {
               <Shield className="w-4 h-4 text-slate-400" />
               <span>{t.footer.privacy}</span>
             </a>
-            <a href="/consent" className="flex min-h-11 items-center hover:text-cyan-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
-              {personalDataConsent[lang].title}
-            </a>
           </div>
         </div>
 
-        {/* Bottom bar */}
         <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div>{t.footer.copyright}</div>
+          <div className="text-slate-600">
+            {t.footer.name} &bull; Web Development
+          </div>
         </div>
       </div>
     </footer>

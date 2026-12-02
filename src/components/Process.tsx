@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { Rocket } from 'lucide-react';
-import { ParallaxStarfield } from './ParallaxStarfield';
 
 export const Process: React.FC = () => {
   const { t } = useLanguage();
@@ -69,7 +68,6 @@ export const Process: React.FC = () => {
       const containerRect = containerRef.current.getBoundingClientRect();
       const viewportH = window.innerHeight;
 
-      // Skip heavy calculations if section is far offscreen
       if (containerRect.bottom < -200 || containerRect.top > viewportH + 200) {
         return;
       }
@@ -147,7 +145,6 @@ export const Process: React.FC = () => {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
 
-    // Initial calculation after short render tick
     const initTimer = setTimeout(() => {
       updateRouteGeometry();
       handleScroll();
@@ -163,20 +160,17 @@ export const Process: React.FC = () => {
 
   return (
     <section id="process" className="py-14 sm:py-18 lg:py-22 relative overflow-hidden isolate z-0 bg-site">
-      {/* ФОН СЕКЦИИ: равномерное звёздное поле в три слоя глубины с параллаксом при скролле */}
-      <ParallaxStarfield />
-
       <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Заголовок блока: компактный и выразительный */}
         <div className="max-w-3xl mb-10 sm:mb-14">
           <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-3">
             {t.process.title}
           </h2>
+          <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+            {t.process.stagePrefix}
+          </p>
         </div>
 
-        {/* Интерактивная траектория маршрута */}
         <div ref={containerRef} className="relative w-full">
-          {/* SVG линия со световой дорожкой и фильтром свечения */}
           <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible">
             <defs>
               <linearGradient id="routeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -193,7 +187,6 @@ export const Process: React.FC = () => {
               </filter>
             </defs>
 
-            {/* Пунктирный контур пути */}
             {svgPath && (
               <path
                 d={svgPath}
@@ -204,7 +197,6 @@ export const Process: React.FC = () => {
               />
             )}
 
-            {/* Активная светящаяся линия, заполняющаяся по мере скролла */}
             {svgPath && totalLength > 0 && (
               <path
                 ref={pathRef}
@@ -220,7 +212,6 @@ export const Process: React.FC = () => {
               />
             )}
 
-            {/* Движущаяся светящаяся точка на острие линии */}
             {tipCoord && snakeProgress > 0.01 && (
               <g transform={`translate(${tipCoord.x}, ${tipCoord.y})`}>
                 <circle r="6" fill="#ffffff" filter="url(#glowFilter)" />
@@ -229,11 +220,10 @@ export const Process: React.FC = () => {
             )}
           </svg>
 
-          {/* Список шагов: компактные отступы (space-y-8 sm:space-y-10 lg:space-y-12) */}
           <div className="space-y-8 sm:space-y-10 lg:space-y-12 relative z-10">
             {steps.map((step, idx) => {
               const isActive = activeSteps[idx];
-              const isFinish = idx === steps.length - 1;
+              const isFinish = idx === 6;
               const isLeftOnDesktop = idx % 2 === 0 && !isFinish;
 
               if (isFinish) {
@@ -276,13 +266,25 @@ export const Process: React.FC = () => {
                     >
                       {step.description}
                     </p>
+
+                    <div
+                      className={`mt-3.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full transition-all duration-300 ${
+                        isActive
+                          ? 'bg-emerald-950/80 border border-emerald-400/50 text-emerald-300 shadow-[0_0_20px_rgba(52,211,153,0.3)]'
+                          : 'bg-white/5 border border-white/10 text-slate-500 opacity-60'
+                      }`}
+                    >
+                      <Rocket className="w-3.5 h-3.5 text-emerald-400" />
+                      <span className="text-xs font-semibold">
+                        {t.process.steps[6]?.title || 'Готово'}
+                      </span>
+                    </div>
                   </div>
                 );
               }
 
               return (
                 <div key={idx} className="w-full relative">
-                  {/* МОБИЛЬНАЯ ВЕРСТКА (< md): Пин слева, текст справа */}
                   <div className="flex md:hidden items-start gap-3.5">
                     <div
                       ref={(el) => {
@@ -318,9 +320,7 @@ export const Process: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* ДЕСКТОП ВЕРСТКА (>= md): Шахматное чередование (влево / вправо) вокруг центральной линии */}
                   <div className="hidden md:grid md:grid-cols-2 md:gap-10 items-center">
-                    {/* Левая половина */}
                     <div
                       className={`flex items-center justify-end ${
                         isLeftOnDesktop ? 'text-right' : 'opacity-0 pointer-events-none'
@@ -364,7 +364,6 @@ export const Process: React.FC = () => {
                       )}
                     </div>
 
-                    {/* Правая половина */}
                     <div
                       className={`flex items-center justify-start ${
                         !isLeftOnDesktop ? 'text-left' : 'opacity-0 pointer-events-none'

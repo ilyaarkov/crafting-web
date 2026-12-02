@@ -8,7 +8,6 @@ import {
   LayoutTemplate,
   ShoppingBag,
 } from 'lucide-react';
-import { ParallaxStarfield } from './ParallaxStarfield';
 
 const formatIcons = [Contact, FileText, Building2, LayoutTemplate, ShoppingBag];
 
@@ -67,12 +66,10 @@ export const Specialization: React.FC = () => {
   const navLabel = lang === 'ru' ? 'Форматы сайтов' : 'Website formats';
 
   return (
-    <section id="specialization" className="relative isolate overflow-hidden bg-site py-20 sm:py-24 lg:py-32">
-      <ParallaxStarfield seed={61} constellations={1} fadeTop={8} fadeBottom={10} />
-
+    <section id="specialization" className="relative isolate overflow-hidden bg-site py-16 sm:py-20 lg:py-24">
       <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(250px,0.8fr)_minmax(0,1.35fr)] lg:gap-16 xl:gap-24">
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <h2 className="mb-4 text-3xl font-black leading-tight tracking-tight text-white text-balance sm:text-4xl lg:text-5xl">
+          <h2 className="mb-4 text-2xl sm:text-4xl font-medium text-white tracking-tight leading-tight text-balance">
             {t.specialization.title}
           </h2>
           <p className="max-w-xl text-sm leading-relaxed text-slate-300 text-balance sm:text-base">
@@ -118,32 +115,23 @@ export const Specialization: React.FC = () => {
                   ref={(element) => {
                     formatRefs.current[index] = element;
                   }}
-                  className="group scroll-mt-28 py-7 sm:py-9 lg:flex lg:min-h-[220px] lg:items-center lg:py-10"
+                  className={`py-8 transition-all duration-500 ${
+                    isActive ? 'opacity-100' : 'opacity-60'
+                  }`}
                 >
-                  <div className="flex items-start gap-5 sm:gap-7">
+                  <div className="flex items-start gap-4">
                     <div
-                      className={`relative mt-1 flex h-12 w-12 shrink-0 items-center justify-center transition-all duration-500 ease-out motion-reduce:transition-none sm:h-14 sm:w-14 ${
-                        isActive ? 'scale-100 text-cyan-200' : 'scale-95 text-slate-500 group-hover:text-slate-300'
+                      className={`w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-xl flex items-center justify-center transition-all duration-300 ${
+                        isActive ? 'bg-cyan-950/50 border border-cyan-400/30' : 'bg-white/5 border border-white/10'
                       }`}
                     >
-                      <div
-                        className={`absolute inset-0 rounded-full border transition-all duration-500 motion-reduce:transition-none ${
-                          isActive ? 'rotate-45 border-cyan-300/40' : 'rotate-0 border-white/10'
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <Icon className="relative h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.5} aria-hidden="true" />
+                      <Icon className={`w-5 h-5 sm:w-6 sm:h-6 transition-colors duration-300 ${isActive ? 'text-cyan-300' : 'text-slate-500'}`} />
                     </div>
-
-                    <div className="max-w-2xl pt-0.5">
-                      <h3
-                        className={`text-xl font-bold leading-snug tracking-tight transition-colors duration-300 sm:text-2xl lg:text-3xl ${
-                          isActive ? 'text-white' : 'text-slate-300 group-hover:text-white'
-                        }`}
-                      >
+                    <div className="flex-1 min-w-0">
+                      <h3 className={`text-xl sm:text-2xl font-semibold tracking-tight transition-colors duration-300 ${isActive ? 'text-white' : 'text-slate-400'}`}>
                         {format.title}
                       </h3>
-                      <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-slate-400 transition-colors duration-300 group-hover:text-slate-300 sm:mt-3 sm:text-base">
+                      <p className={`text-sm sm:text-base leading-relaxed mt-2 transition-colors duration-300 ${isActive ? 'text-slate-200' : 'text-slate-500'}`}>
                         {format.description}
                       </p>
                     </div>
@@ -151,20 +139,6 @@ export const Specialization: React.FC = () => {
                 </article>
               );
             })}
-          </div>
-
-          <div className="mt-7 border-t border-white/10 pt-7 sm:mt-9 sm:pt-9">
-            <a
-              href="#contact"
-              onClick={(event) => handleScrollTo(event, 'contact')}
-              className="group relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
-            >
-              <span className="absolute inset-0 rounded-full bg-white -translate-x-full transition-transform duration-300 ease-out group-hover:translate-x-0 pointer-events-none" />
-              <span className="relative z-10 flex items-center gap-2 transition-colors duration-300 group-hover:text-slate-950">
-                <span>{t.specialization.orderCta || contactLabel}</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-              </span>
-            </a>
           </div>
         </div>
       </div>

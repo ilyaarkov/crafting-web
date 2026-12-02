@@ -75,25 +75,17 @@ export const Header: React.FC = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 transform ${
         isVisible ? 'translate-y-0' : '-translate-y-full'
-      } ${hasScrolled ? 'pt-3 pb-2' : 'pt-5 pb-3'}`}
+      } ${hasScrolled ? 'pt-3 pb-2 bg-[#0b0e14]/80 backdrop-blur-md border-b border-white/5' : 'pt-5 pb-3 bg-transparent'}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div
-          className={`flex items-center justify-between px-4 sm:px-6 py-3 rounded-full transition-all duration-300 ${
-            hasScrolled
-              ? 'glass-pill shadow-2xl shadow-cyan-950/20'
-              : 'bg-[#0b0e14]/70 backdrop-blur-md border border-white/5'
-          }`}
-        >
-          {/* Brand Wordmark */}
+        <div className="flex items-center justify-between px-4 sm:px-6 py-2 transition-colors duration-300">
           <a
             href="/"
-            className="flex min-h-11 items-center gap-2 group text-base sm:text-lg font-bold tracking-tight text-white hover:text-cyan-400 transition-colors whitespace-nowrap"
+            className="flex min-h-11 items-center gap-2 group text-base sm:text-lg font-semibold tracking-tight text-white hover:text-cyan-400 transition-colors whitespace-nowrap"
           >
             <span>{t.header.name}</span>
           </a>
 
-          {/* Desktop Navigation Links */}
           <nav className="hidden xl:flex items-center gap-6 xl:gap-8 text-xs xl:text-sm font-medium text-slate-300">
             {navItems.map((item, idx) => (
               <a
@@ -107,9 +99,7 @@ export const Header: React.FC = () => {
             ))}
           </nav>
 
-          {/* Actions: Language Switcher + CTA */}
           <div className="flex items-center gap-3">
-            {/* Language Switcher */}
             <button
               onClick={toggleLanguage}
               aria-label={lang === 'ru' ? 'Переключить язык на английский' : 'Switch language to Russian'}
@@ -121,21 +111,17 @@ export const Header: React.FC = () => {
               <span className={lang === 'en' ? 'text-cyan-300' : 'text-slate-400'}>EN</span>
             </button>
 
-            {/* Primary Action Button */}
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
-              className="relative group overflow-hidden hidden sm:inline-flex min-h-11 items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-slate-950 bg-cyan-400 transition-colors duration-300 active:scale-[0.98] whitespace-nowrap cursor-pointer"
+              className="relative hidden sm:inline-flex min-h-11 items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-950 bg-cyan-400 transition-colors duration-200 active:scale-[0.98] whitespace-nowrap cursor-pointer"
             >
-              {/* Эффект смены цвета слева направо с тем же border-radius */}
-              <span className="absolute inset-0 bg-white rounded-full -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out pointer-events-none" />
               <span className="relative z-10 flex items-center gap-1.5">
                 <span>{t.header.cta}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200" />
               </span>
             </a>
 
-            {/* Mobile Hamburger Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="xl:hidden flex min-h-11 min-w-11 items-center justify-center rounded-full bg-white/5 text-slate-300 hover:text-white border border-white/10"
@@ -148,11 +134,10 @@ export const Header: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu */}
         <div
           id="mobile-navigation"
           hidden={!mobileMenuOpen}
-          className={`xl:hidden mt-2 p-5 rounded-2xl glass-panel border border-white/10 shadow-2xl flex-col gap-4 animate-in fade-in slide-in-from-top-4 duration-200 ${mobileMenuOpen ? 'flex' : 'hidden'}`}
+          className={`xl:hidden mt-2 p-5 rounded-2xl border border-white/10 bg-white/5 shadow-xl flex-col gap-4 ${mobileMenuOpen ? 'flex' : 'hidden'}`}
         >
           <nav className="flex flex-col gap-3">
             {navItems.map((item, idx) => (
@@ -170,12 +155,11 @@ export const Header: React.FC = () => {
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
-              className="relative group overflow-hidden w-full min-h-11 py-2.5 px-4 rounded-full text-center text-sm font-bold text-slate-950 bg-cyan-400 transition-colors duration-300 active:scale-[0.98]"
+              className="relative w-full min-h-11 py-2.5 px-4 rounded-full text-center text-sm font-semibold text-slate-950 bg-cyan-400 transition-colors duration-200 active:scale-[0.98] cursor-pointer"
             >
-              <span className="absolute inset-0 bg-white rounded-full -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out pointer-events-none" />
               <span className="relative z-10 flex items-center justify-center gap-1.5">
                 <span>{t.header.cta}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200" />
               </span>
             </a>
           </div>
@@ -184,3 +168,5 @@ export const Header: React.FC = () => {
     </header>
   );
 };
+
+export default Header;

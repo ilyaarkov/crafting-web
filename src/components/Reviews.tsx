@@ -1,11 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { ParallaxStarfield } from './ParallaxStarfield';
-
-const AUTOPLAY_MS = 7000;
-const SWIPE_THRESHOLD_PX = 40;
-const GAP_PX = 24;
 
 export const Reviews: React.FC = () => {
   const { t, lang } = useLanguage();
@@ -15,7 +10,6 @@ export const Reviews: React.FC = () => {
   const [perView, setPerView] = useState(1);
   const [failedPhotos, setFailedPhotos] = useState<Record<string, boolean>>({});
   const touchStartX = useRef<number | null>(null);
-
 
   const goTo = useCallback(
     (next: number) => {
@@ -35,15 +29,6 @@ export const Reviews: React.FC = () => {
     return () => window.removeEventListener('resize', updatePerView);
   }, []);
 
-  // Таймер перезапускается при каждой смене индекса, поэтому ручное листание сбрасывает автолистание
-  useEffect(() => {
-    if (count < 2) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = window.setTimeout(() => goTo(index + 1), AUTOPLAY_MS);
-    return () => window.clearTimeout(timer);
-  }, [index, count, goTo]);
-
-  // Позиция каждой карточки относительно активной; карточки по кругу, поэтому переход без скачка
   const placement = (i: number) => {
     const d = (i - index + count) % count;
     if (d < perView) return { offset: d, visible: true };
@@ -63,17 +48,15 @@ export const Reviews: React.FC = () => {
     if (touchStartX.current === null) return;
     const dx = e.changedTouches[0].clientX - touchStartX.current;
     touchStartX.current = null;
-    if (Math.abs(dx) < SWIPE_THRESHOLD_PX) return;
+    if (Math.abs(dx) < 40) return;
     goTo(dx < 0 ? index + 1 : index - 1);
   };
 
   return (
-    <section id="reviews" className="min-h-[100vh] flex flex-col justify-center py-14 sm:py-16 relative overflow-hidden bg-site z-10">
-      <ParallaxStarfield seed={303} constellations={2} />
-
+    <section id="reviews" className="py-16 sm:py-20 lg:py-24 relative bg-site z-10">
       <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 relative z-10">
-        <div className="text-center mb-6 sm:mb-10">
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        <div className="text-center mb-10 sm:mb-14">
+          <h2 className="text-2xl sm:text-4xl font-medium text-white tracking-tight leading-tight">
             {t.reviews.title}
           </h2>
         </div>
@@ -97,21 +80,18 @@ export const Reviews: React.FC = () => {
               <article
                 key={review.name}
                 aria-hidden={!visible}
-                className={`col-start-1 row-start-1 flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm transition-[transform,opacity] duration-700 ease-out motion-reduce:transition-none sm:p-6 ${
+                className={`col-start-1 row-start-1 flex flex-col rounded-xl border border-white/10 bg-white/5 p-5 sm:p-6 transition-opacity duration-500 motion-reduce:transition-none ${
                   visible ? '' : 'pointer-events-none'
                 }`}
                 style={{
-                  width: `calc((100% - ${GAP_PX * (perView - 1)}px) / ${perView})`,
-                  transform: `translateX(calc(${offset} * (100% + ${GAP_PX}px)))`,
+                  width: `calc((100% - ${24 * (perView - 1)}px) / ${perView})`,
+                  transform: `translateX(calc(${offset} * (100% + 24px)))`,
                   opacity: visible ? 1 : 0,
                 }}
               >
                 <div className="mb-4 flex items-center gap-3">
                   <div className="relative h-12 w-12 shrink-0" aria-hidden="true">
-                    <div className="absolute inset-0 flex items-center justify-center rounded-full border border-white/10 bg-white/10 text-xs font-bold text-white">
-                      {initials}
-                    </div>
-                    {showPhoto && (
+                    {showPhoto ? (
                       <img
                         src={review.photo}
                         alt=""
@@ -123,6 +103,10 @@ export const Reviews: React.FC = () => {
                         }
                         className="absolute inset-0 h-full w-full rounded-full object-cover"
                       />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center rounded-full border border-white/10 bg-white/10 text-xs font-semibold text-white">
+                        {initials}
+                      </div>
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -131,24 +115,24 @@ export const Reviews: React.FC = () => {
                   </div>
                 </div>
 
-                <p className="text-sm leading-relaxed text-slate-100">{review.text}</p>
+                <p className="text-sm leading-relaxed text-slate-200">{review.text}</p>
               </article>
             );
           })}
         </div>
 
         {count > 1 && (
-          <div className="mt-6 flex items-center justify-center gap-6 sm:mt-8">
+          <div className="mt-8 flex items-center justify-center gap-6">
             <button
               type="button"
               onClick={() => goTo(index - 1)}
               aria-label={prevLabel}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition-colors hover:border-white/25 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-white/25 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               {reviews.map((_, n) => (
                 <button
                   key={n}
@@ -167,7 +151,7 @@ export const Reviews: React.FC = () => {
               type="button"
               onClick={() => goTo(index + 1)}
               aria-label={nextLabel}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition-colors hover:border-white/25 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-white/25 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
