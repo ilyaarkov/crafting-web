@@ -1,4 +1,5 @@
 import React from 'react';
+import { Glass } from 'glisse';
 import { useLanguage } from '../context/LanguageContext';
 import { CanvasErrorBoundary } from './CanvasErrorBoundary';
 import '../styles/GalaxyHero.css';
@@ -41,6 +42,12 @@ export const Hero: React.FC = () => {
             transform: translate3d(-50%, 0, 0);
           }
         }
+        @media (width < 64rem) and (height < 44rem) {
+          .hero-scene { height: auto; min-height: 100dvh; max-height: none; }
+          .hero-mobile { height: auto; flex: 1; }
+          .hero-mobile-top { height: auto; min-height: 9rem; flex: 1; }
+          .hero-mobile-bottom { height: auto; }
+        }
         .marquee-track {
           display: flex;
           width: max-content;
@@ -81,9 +88,9 @@ export const Hero: React.FC = () => {
       {/* ========================================================= */}
       {/* МОБИЛЬНАЯ ВЕРСИЯ */}
       {/* ========================================================= */}
-      <div className="flex lg:hidden flex-col h-full w-full relative z-20" style={{ isolation: 'isolate', zIndex: 10 }}>
+      <div className="hero-mobile flex lg:hidden flex-col h-full w-full relative z-20" style={{ isolation: 'isolate', zIndex: 10 }}>
         {/* Верхняя половина (0 - 50dvh): Заголовок упирается низом точно в середину экрана */}
-        <div className="h-[50dvh] flex flex-col justify-end items-center px-4 pb-2 sm:pb-3 text-center">
+        <div className="hero-mobile-top h-[50dvh] flex flex-col justify-end items-center px-4 pb-2 sm:pb-3 text-center">
           <h1 className="hero-enter text-[26px] sm:text-3xl font-black tracking-tight leading-[1.14] max-w-md mx-auto">
             <span className="block text-white mb-0.5">
               {t.hero.titlePrefix}
@@ -95,7 +102,7 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Нижняя половина (50dvh - 100dvh) */}
-        <div className="h-[50dvh] min-h-0 flex flex-col justify-between items-center w-full relative">
+        <div className="hero-mobile-bottom h-[50dvh] min-h-0 flex flex-col justify-between items-center w-full relative">
           {/* Пространство между 50dvh и верхней кнопкой в естественном flex-потоке */}
           <div className="flex-1 w-full flex flex-col justify-between items-center min-h-0 py-1">
             {/* 1. Верхний слот: Бегущая строка (непрерывный бесшовный цикл без прерываний) */}
@@ -211,33 +218,17 @@ export const Hero: React.FC = () => {
 
         {/* Низ экрана на ПК: Метрики + Кнопки + Галочка */}
           <div className="relative z-30 mt-12 pb-2 flex flex-col items-center w-full shrink-0" style={{ zIndex: 20 }}>
-          <div className="hero-enter hero-enter-delay-2 grid grid-cols-3 gap-4 max-w-4xl mx-auto text-center mb-5 w-full">
-            <div className="hero-metric p-4 rounded-2xl backdrop-blur-sm border hover:border-cyan-300/40 transition-colors flex flex-col items-center justify-center text-center">
-              <div className="text-white font-extrabold text-lg tracking-tight mb-0.5">
-                {t.hero.metrics.days}
-              </div>
-              <div className="text-[13px] text-slate-300/75">
-                {t.hero.metrics.daysLabel}
-              </div>
-            </div>
-
-            <div className="hero-metric p-4 rounded-2xl backdrop-blur-sm border hover:border-cyan-300/40 transition-colors flex flex-col items-center justify-center text-center">
-              <div className="text-white font-extrabold text-lg tracking-tight mb-0.5">
-                {t.hero.metrics.price}
-              </div>
-              <div className="text-[13px] text-slate-300/75">
-                {t.hero.metrics.priceLabel}
-              </div>
-            </div>
-
-            <div className="hero-metric p-4 rounded-2xl backdrop-blur-sm border hover:border-cyan-300/40 transition-colors flex flex-col items-center justify-center text-center">
-              <div className="text-white font-extrabold text-lg tracking-tight mb-0.5">
-                {t.hero.metrics.direct}
-              </div>
-              <div className="text-[13px] text-slate-300/75">
-                {t.hero.metrics.directLabel}
-              </div>
-            </div>
+          <div className="hero-metrics hero-enter hero-enter-delay-2 grid grid-cols-3 gap-4 max-w-4xl mx-auto text-center mb-5 w-full">
+            {(['days', 'price', 'direct'] as const).map((metric) => (
+              <Glass key={metric} className="hero-metric flex flex-col items-center justify-center p-4">
+                <div className="text-white font-extrabold text-lg tracking-tight mb-0.5">
+                  {t.hero.metrics[metric]}
+                </div>
+                <div className="text-[13px] text-slate-300">
+                  {t.hero.metrics[`${metric}Label`]}
+                </div>
+              </Glass>
+            ))}
           </div>
 
           <div className="hero-enter hero-enter-delay-3 flex flex-row items-center justify-center gap-4 mx-auto w-full mb-4 px-3">
