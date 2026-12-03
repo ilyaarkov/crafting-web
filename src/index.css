@@ -53,13 +53,12 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.hero-metric.lg-glass,
 .site-header-glass.lg-glass {
-  /* Preserve the original header dimensions without drawing a second rim. */
-  border: 1px solid transparent;
-  --lg-glass: rgb(13 19 29 / 0.66);
+  --lg-glass: rgb(189 224 255 / 0.07);
   --lg-edge: rgb(191 223 238 / 0.2);
-  --lg-drop: rgb(0 0 0 / 0.28);
-  --lg-blur: 9px;
+  --lg-drop: rgb(0 0 0 / 0.25);
+  --lg-blur: 1px;
   --lg-glass-depth: 0.55;
   --lg-glass-bend: 1.35;
   --lg-glass-dispersion: 0.8;
@@ -67,8 +66,17 @@
   --lg-rim-shine: 0.55;
 }
 
+.site-header-glass.lg-glass {
+  border: 1px solid transparent;
+  --lg-edge: rgb(191 223 238 / 0.12);
+  --lg-rim-shine: 0.12;
+  --lg-blur: 4px;
+}
+
 .site-header-glass.lg-glass[data-scrolled] {
-  --lg-glass: rgb(13 19 29 / 0.82);
+  /* Keep moving content legible through the same tint. */
+  --lg-blur: 12px;
+  --lg-gain: 0.5;
 }
 
 @media (prefers-reduced-transparency: reduce) {

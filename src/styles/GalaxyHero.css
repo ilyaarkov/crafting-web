@@ -58,15 +58,6 @@
 .hero-metric.lg-glass {
   border-radius: 24px;
   --lg-corner-shape: squircle;
-  --lg-glass: rgb(189 224 255 / 0.07);
-  --lg-edge: rgb(191 223 238 / 0.2);
-  --lg-drop: rgb(0 0 0 / 0.25);
-  --lg-blur: 1px;
-  --lg-glass-depth: 0.55;
-  --lg-glass-bend: 1.35;
-  --lg-glass-dispersion: 0.8;
-  --lg-glass-zoom: 1.16;
-  --lg-rim-shine: 0.55;
 }
 
 @supports (corner-shape: squircle) {
