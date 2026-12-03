@@ -143,7 +143,7 @@ export const Hero: React.FC = () => {
           </div>
 
           {/* Нижняя группа: Кнопки + Галочка */}
-          <div className="hero-enter hero-enter-delay-3 relative shrink-0 flex flex-col items-center w-full pb-2 px-4 z-20" style={{ zIndex: 20 }}>
+          <div className="hero-enter hero-enter-delay-3 relative top-1 shrink-0 flex flex-col items-center w-full pb-2 px-4 z-20" style={{ zIndex: 20 }}>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-2 max-w-xs sm:max-w-none w-full mb-1.5">
               {/* Главная кнопка */}
               <a
@@ -189,12 +189,9 @@ export const Hero: React.FC = () => {
       {/* ========================================================= */}
       {/* ДЕСКТОП ВЕРСИЯ */}
       {/* ========================================================= */}
-      <div className="hidden lg:flex relative z-20 flex-col justify-center pt-22 pb-4 max-w-6xl mx-auto px-6 w-full text-center h-full" style={{ isolation: 'isolate', zIndex: 10 }}>
-        {/* Верхний спейсер */}
-        <div className="shrink-0 h-1" />
-
-        {/* Смысловой центр */}
-        <div className="py-2 flex flex-col items-center justify-center">
+      <div className="hidden lg:grid grid-rows-[minmax(0,1fr)_auto_auto_minmax(0,1fr)_auto] [align-content:unsafe_center] relative z-20 pt-22 pb-4 max-w-6xl mx-auto px-6 w-full text-center h-full" style={{ isolation: 'isolate', zIndex: 10 }}>
+        {/* Equal spacer rows preserve the position of the title and metrics. */}
+        <div className="row-start-2 pt-3 pb-2 flex flex-col items-center justify-center">
           <h1 className="hero-enter text-5xl xl:text-6xl font-black tracking-tight leading-[1.10] mb-3 max-w-4xl mx-auto">
             <span className="block text-white mb-1">
               {t.hero.titlePrefix}
@@ -216,8 +213,7 @@ export const Hero: React.FC = () => {
           </p>
         </div>
 
-        {/* Низ экрана на ПК: Метрики + Кнопки + Галочка */}
-          <div className="relative z-30 mt-12 pb-2 flex flex-col items-center w-full shrink-0" style={{ zIndex: 20 }}>
+        <div className="row-start-3 mt-12 w-full">
           <div className="hero-metrics hero-enter hero-enter-delay-2 grid grid-cols-3 gap-4 max-w-4xl mx-auto text-center mb-5 w-full">
             {(['days', 'price', 'direct'] as const).map((metric) => (
               <Glass key={metric} className="hero-metric flex flex-col items-center justify-center p-4">
@@ -230,7 +226,9 @@ export const Hero: React.FC = () => {
               </Glass>
             ))}
           </div>
+        </div>
 
+        <div className="row-start-5 w-full pb-2">
           <div className="hero-enter hero-enter-delay-3 flex flex-row items-center justify-center gap-4 mx-auto w-full mb-4 px-3">
             <a
               href="#contact"

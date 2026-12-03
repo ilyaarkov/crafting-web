@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Glass } from 'glisse';
 import { useLanguage } from '../context/LanguageContext';
 import { Menu, X, ArrowUpRight, Globe } from 'lucide-react';
 
@@ -78,12 +79,9 @@ export const Header: React.FC = () => {
       } ${hasScrolled ? 'pt-3 pb-2' : 'pt-5 pb-3'}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div
-          className={`flex items-center justify-between px-4 sm:px-6 py-3 rounded-full transition-all duration-300 ${
-            hasScrolled
-              ? 'glass-pill shadow-2xl shadow-cyan-950/20'
-              : 'bg-[#0b0e14]/70 backdrop-blur-md border border-white/5'
-          }`}
+        <Glass
+          className="site-header-glass flex items-center justify-between px-4 sm:px-6 py-3 rounded-full"
+          data-scrolled={hasScrolled ? '' : undefined}
         >
           {/* Brand Wordmark */}
           <a
@@ -146,7 +144,7 @@ export const Header: React.FC = () => {
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
-        </div>
+        </Glass>
 
         {/* Mobile Dropdown Menu */}
         <div
