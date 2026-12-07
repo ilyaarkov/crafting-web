@@ -50,14 +50,6 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
 
   const projects = t.projects.items || [];
 
-  const navigateToHomeContact = () => {
-    onNavigateHome();
-    setTimeout(() => {
-      const el = document.querySelector('#contact');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 100);
-  };
-
   return (
     <div className="min-h-screen bg-[#04060a] text-slate-100 flex flex-col font-sans selection:bg-cyan-500/20 selection:text-cyan-200">
       {/* ========================================================= */}
@@ -100,8 +92,8 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
             </button>
 
             {/* CTA кнопка "Обсудить проект" с фирменным стилем hover */}
-            <button
-              onClick={navigateToHomeContact}
+            <a
+              href="/#contact"
               className="group relative hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-cyan-400/40 bg-gradient-to-r from-cyan-950/70 to-blue-950/70 text-xs sm:text-sm font-semibold text-white overflow-hidden transition-all duration-300 hover:border-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] cursor-pointer"
             >
               <span className="absolute inset-0 w-full h-full bg-cyan-400 -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out rounded-full pointer-events-none" />
@@ -109,7 +101,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                 {t.header.cta}
               </span>
               <ArrowRight className="relative z-10 w-4 h-4 transition-all duration-300 group-hover:text-slate-950 group-hover:translate-x-0.5" />
-            </button>
+            </a>
           </div>
         </div>
       </header>
@@ -261,8 +253,8 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
               </p>
             </div>
 
-            <button
-              onClick={navigateToHomeContact}
+            <a
+              href="/#contact"
               className="group relative inline-flex items-center gap-2 px-6 py-3 rounded-full border border-cyan-400/50 bg-cyan-500/10 text-xs sm:text-sm font-semibold text-white overflow-hidden transition-all duration-300 hover:border-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] shrink-0 cursor-pointer"
             >
               <span className="absolute inset-0 w-full h-full bg-cyan-400 -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out rounded-full pointer-events-none" />
@@ -270,7 +262,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                 {t.header.cta}
               </span>
               <ArrowRight className="relative z-10 w-4 h-4 transition-all duration-300 group-hover:text-slate-950 group-hover:translate-x-0.5" />
-            </button>
+            </a>
           </div>
         </div>
       </main>
