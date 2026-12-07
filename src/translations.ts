@@ -117,6 +117,7 @@ export interface Translations {
       text: string;
       photo?: string;
       projectId?: string;
+      hidden?: boolean;
     }[];
   };
   projects: {
@@ -568,6 +569,7 @@ export const translations: Record<Language, Translations> = {
         },
         {
           name: 'Кирилл Волков',
+          hidden: true,
           photo: '/reviews/kirill-volkov.jpg',
           role: 'Основатель школы «Driftet»',
           projectId: 'driving-center',
@@ -1214,6 +1216,7 @@ export const translations: Record<Language, Translations> = {
         },
         {
           name: 'Kirill Volkov',
+          hidden: true,
           photo: '/reviews/kirill-volkov.jpg',
           role: 'Founder, Driftet driving school',
           projectId: 'driving-center',

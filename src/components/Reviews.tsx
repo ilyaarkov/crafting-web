@@ -9,7 +9,7 @@ const GAP_PX = 24;
 
 export const Reviews: React.FC = () => {
   const { t, lang } = useLanguage();
-  const reviews = t.reviews.items;
+  const reviews = t.reviews.items.filter((review) => !review.hidden);
   const count = reviews.length;
   const [index, setIndex] = useState(0);
   const [perView, setPerView] = useState(1);
