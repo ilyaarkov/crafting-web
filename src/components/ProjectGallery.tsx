@@ -119,13 +119,11 @@ const useSwipeTrack = ({ count, index, onChange, onTap, onInteract }: SwipeOptio
   };
 };
 
-// Космическая стрелка: стеклянный круг, пунктирная орбита при наведении и вспышка-волна при нажатии
 const GalleryArrow: React.FC<{ direction: 'prev' | 'next'; label: string; onClick: () => void }> = ({
   direction,
   label,
   onClick,
 }) => {
-  const [pulse, setPulse] = useState(0);
   const isPrev = direction === 'prev';
   const Icon = isPrev ? ChevronLeft : ChevronRight;
 
@@ -133,28 +131,12 @@ const GalleryArrow: React.FC<{ direction: 'prev' | 'next'; label: string; onClic
     <button
       type="button"
       aria-label={label}
-      onClick={() => {
-        setPulse((p) => p + 1);
-        onClick();
-      }}
-      className={`group/arrow absolute top-1/2 -translate-y-1/2 z-30 hidden [@media(min-width:1024px)_and_(hover:hover)_and_(pointer:fine)]:flex w-12 h-12 items-center justify-center rounded-full border border-cyan-300/25 bg-[#060a14]/60 backdrop-blur-md text-cyan-200 opacity-80 transition-all duration-300 hover:opacity-100 hover:border-cyan-300/70 hover:bg-[#081426]/80 hover:text-white hover:shadow-[0_0_26px_rgba(34,211,238,0.45),inset_0_0_12px_rgba(34,211,238,0.18)] active:scale-90 active:duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80 cursor-pointer ${
+      onClick={onClick}
+      className={`absolute top-1/2 -translate-y-1/2 z-30 hidden [@media(min-width:1024px)_and_(hover:hover)_and_(pointer:fine)]:flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition-colors hover:border-white/25 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 ${
         isPrev ? 'left-4' : 'right-4'
       }`}
     >
-      {/* Пунктирная орбита */}
-      <span className="absolute -inset-[6px] rounded-full border border-dashed border-cyan-300/0 transition-colors duration-300 group-hover/arrow:border-cyan-300/30 pointer-events-none" />
-      {/* Волна при нажатии: новый key перезапускает анимацию */}
-      {pulse > 0 && (
-        <span
-          key={pulse}
-          className="gallery-arrow-pulse absolute inset-0 rounded-full border border-cyan-200/80 pointer-events-none"
-        />
-      )}
-      <Icon
-        className={`relative w-5 h-5 transition-transform duration-300 ${
-          isPrev ? 'group-hover/arrow:-translate-x-0.5' : 'group-hover/arrow:translate-x-0.5'
-        }`}
-      />
+      <Icon className="h-5 w-5" />
     </button>
   );
 };
