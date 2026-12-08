@@ -21,7 +21,7 @@ export const Process: React.FC = () => {
   const updateRouteGeometry = useCallback(() => {
     if (!containerRef.current) return;
     const containerRect = containerRef.current.getBoundingClientRect();
-    const points: { x: number; y: number }[] = [];
+    const points: { x: number; y: number; radiusY: number }[] = [];
 
     pinRefs.current.forEach((el) => {
       if (el) {
@@ -29,6 +29,7 @@ export const Process: React.FC = () => {
         points.push({
           x: rect.left - containerRect.left + rect.width / 2,
           y: rect.top - containerRect.top + rect.height / 2,
+          radiusY: rect.height / 2,
         });
       }
     });
@@ -48,7 +49,19 @@ export const Process: React.FC = () => {
       if (i === points.length - 2 && mobileText?.height) {
         // Stay in the left gutter until the last numbered step's text clears.
         turnY = Math.min(p2.y, Math.max(p1.y, mobileText.bottom - containerRect.top + 8));
-        d += ` L ${p1.x} ${turnY}`;
+        d += ` V ${turnY}`;
+
+        // Join two rounded turns before the final vertical approach to the pin.
+        const entryY = p2.y - p2.radiusY - 12;
+        const dx = p2.x - p1.x;
+        const rx = Math.abs(dx) / 2;
+        const ry = (entryY - turnY) / 2;
+        if (rx > 0 && ry > 0) {
+          const sweep = dx > 0 ? 0 : 1;
+          d += ` A ${rx} ${ry} 0 0 ${sweep} ${p1.x + dx / 2} ${turnY + ry}`;
+          d += ` A ${rx} ${ry} 0 0 ${1 - sweep} ${p2.x} ${entryY} V ${p2.y}`;
+          continue;
+        }
       }
 
       const deltaY = p2.y - turnY;
@@ -219,7 +232,7 @@ export const Process: React.FC = () => {
                 return (
                   <div
                     key={idx}
-                    className="w-full flex flex-col items-center text-center pt-6 md:pt-2"
+                    className="w-full flex flex-col items-center text-center pt-10 md:pt-2"
                   >
                     <div
                       ref={(el) => {

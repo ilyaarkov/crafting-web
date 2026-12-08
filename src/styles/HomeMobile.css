@@ -61,8 +61,16 @@
     display: none;
   }
 
-  .home-page #about :is(.morph-frame, .morph-aura) {
+  .home-page #about .morph-frame {
     border-radius: 60% 40% 70% 30% / 45% 60% 40% 55%;
+  }
+
+  /* Fade the halo into the background without a live blur filter. */
+  .home-page #about .morph-aura {
+    inset: -2.25rem;
+    background: radial-gradient(ellipse 48% 46% at 54% 47%,
+      rgb(34 211 238 / 0.34), rgb(14 165 233 / 0.23) 55%,
+      rgb(37 99 235 / 0.10) 76%, rgb(37 99 235 / 0) 100%);
   }
 
   .home-page #process .process-steps .select-none {
