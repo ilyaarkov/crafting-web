@@ -8,6 +8,7 @@ export const Process: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const pinRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const lastMobileStepTextRef = useRef<HTMLDivElement>(null);
   const [svgPath, setSvgPath] = useState<string>('');
   const [totalLength, setTotalLength] = useState<number>(0);
   const progressRef = useRef<SVGPathElement>(null);
@@ -37,15 +38,21 @@ export const Process: React.FC = () => {
     let d = `M ${points[0].x} ${Math.max(0, points[0].y - 30)}`;
     d += ` L ${points[0].x} ${points[0].y}`;
 
+    const mobileText = lastMobileStepTextRef.current?.getBoundingClientRect();
+
     for (let i = 0; i < points.length - 1; i++) {
       const p1 = points[i];
       const p2 = points[i + 1];
-      const deltaY = p2.y - p1.y;
-      const cp1x = p1.x;
-      const cp1y = p1.y + deltaY * 0.55;
-      const cp2x = p2.x;
-      const cp2y = p1.y + deltaY * 0.45;
-      d += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${p2.x} ${p2.y}`;
+      let turnY = p1.y;
+
+      if (i === points.length - 2 && mobileText?.height) {
+        // Stay in the left gutter until the last numbered step's text clears.
+        turnY = Math.min(p2.y, Math.max(p1.y, mobileText.bottom - containerRect.top + 8));
+        d += ` L ${p1.x} ${turnY}`;
+      }
+
+      const deltaY = p2.y - turnY;
+      d += ` C ${p1.x} ${turnY + deltaY * 0.55}, ${p2.x} ${turnY + deltaY * 0.45}, ${p2.x} ${p2.y}`;
     }
 
     setSvgPath((prev) => (prev === d ? prev : d));
@@ -132,6 +139,7 @@ export const Process: React.FC = () => {
     motion.addEventListener('change', onScroll);
     const observer = new ResizeObserver(onResize);
     if (containerRef.current) observer.observe(containerRef.current);
+    if (lastMobileStepTextRef.current) observer.observe(lastMobileStepTextRef.current);
 
     // Initial calculation after short render tick
     const initTimer = setTimeout(() => {
@@ -165,8 +173,8 @@ export const Process: React.FC = () => {
 
         {/* Интерактивная траектория маршрута */}
         <div ref={containerRef} className="relative w-full">
-          {/* SVG линия со световой дорожкой и фильтром свечения */}
-          <svg aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none overflow-visible">
+          {/* Keep the route in its own layer below the step content. */}
+          <svg aria-hidden="true" className="absolute inset-0 z-0 w-full h-full pointer-events-none overflow-visible">
             <defs>
               <linearGradient id="routeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stopColor="#22d3ee" />
@@ -211,7 +219,7 @@ export const Process: React.FC = () => {
                 return (
                   <div
                     key={idx}
-                    className="w-full flex flex-col items-center text-center pt-2"
+                    className="w-full flex flex-col items-center text-center pt-6 md:pt-2"
                   >
                     <div
                       ref={(el) => {
@@ -270,7 +278,7 @@ export const Process: React.FC = () => {
                       {step.number}
                     </div>
 
-                    <div className="flex-1 min-w-0">
+                    <div ref={idx === steps.length - 2 ? lastMobileStepTextRef : undefined} className="flex-1 min-w-0">
                       <h3
                         className={`text-lg font-bold tracking-tight transition-colors duration-300 ${
                           isActive ? 'text-cyan-300 drop-shadow-[0_0_10px_rgba(34,211,238,0.3)]' : 'text-white'
