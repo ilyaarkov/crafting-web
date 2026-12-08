@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Glass } from 'glisse';
 import { useLanguage } from '../context/LanguageContext';
 import { CanvasErrorBoundary } from './CanvasErrorBoundary';
@@ -12,6 +12,18 @@ const GalaxyHero = React.lazy(() => import('./GalaxyHero'));
 
 export const Hero: React.FC = () => {
   const { t } = useLanguage();
+  const tickerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ticker = tickerRef.current;
+    if (!ticker || !('IntersectionObserver' in window)) return;
+    ticker.setAttribute('data-ticker-ready', '');
+    const observer = new IntersectionObserver(([entry]) => {
+      ticker.toggleAttribute('data-ticker-visible', entry.isIntersecting);
+    });
+    observer.observe(ticker);
+    return () => observer.disconnect();
+  }, []);
 
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -106,12 +118,15 @@ export const Hero: React.FC = () => {
           {/* Пространство между 50dvh и верхней кнопкой в естественном flex-потоке */}
           <div className="flex-1 w-full flex flex-col justify-between items-center min-h-0 py-1">
             {/* 1. Верхний слот: Бегущая строка (непрерывный бесшовный цикл без прерываний) */}
-            <div className="hero-enter hero-enter-delay-1 flex-1 w-full flex items-center min-h-[30px] overflow-hidden pointer-events-none">
-              <div className="w-full overflow-hidden py-0.5 sm:py-1">
+            <div
+              ref={tickerRef}
+              className="hero-ticker hero-enter hero-enter-delay-1 flex-1 w-full flex items-center min-h-[30px] overflow-hidden"
+            >
+              <div className="min-w-0 flex-1 overflow-hidden py-0.5 sm:py-1">
                 <div className="marquee-track flex whitespace-nowrap">
                   <div className="flex items-center shrink-0">
                     {marqueeBlock.map((tag, idx) => (
-                      <span key={`mob-ticker-a-${idx}`} className="inline-flex items-center">
+                      <span key={`mob-ticker-a-${idx}`} aria-hidden={idx >= t.hero.tags.length || undefined} className="inline-flex items-center">
                         <span className="text-[11px] sm:text-xs font-sans font-bold text-slate-200 uppercase tracking-[0.14em] px-4">
                           {tag}
                         </span>

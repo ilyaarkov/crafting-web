@@ -45,8 +45,8 @@ export const Projects: React.FC = () => {
       className="py-16 sm:py-20 lg:py-24 relative overflow-hidden bg-site z-10"
     >
       {/* Деликатные фоновые ореолы */}
-      <div className="absolute top-1/4 -right-40 w-96 h-96 bg-cyan-500/10 blur-[150px] rounded-full pointer-events-none -z-10" />
-      <div className="absolute bottom-1/4 -left-40 w-96 h-96 bg-blue-600/10 blur-[150px] rounded-full pointer-events-none -z-10" />
+      <div aria-hidden="true" className="hidden lg:block absolute top-1/4 -right-40 w-96 h-96 bg-cyan-500/10 blur-[150px] rounded-full pointer-events-none -z-10" />
+      <div aria-hidden="true" className="hidden lg:block absolute bottom-1/4 -left-40 w-96 h-96 bg-blue-600/10 blur-[150px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Шапка блока */}

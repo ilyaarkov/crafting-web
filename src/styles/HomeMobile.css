@@ -1,0 +1,185 @@
+/* iPhone scroll reproduction: the DOM stayed visible while WebKit painted
+   blank regions. Keep the combination verified on device scoped to the home
+   page and align it with the mobile hero breakpoint. */
+@media (width < 64rem) {
+  html:has(> body > .home-page),
+  body:has(> .home-page) {
+    overflow-x: visible;
+  }
+
+  .home-page *,
+  .home-page *::before,
+  .home-page *::after {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    will-change: auto !important;
+  }
+
+  /* Keep the original live glass confined to the small header surface. */
+  .home-page :not(.site-header-glass),
+  .home-page *::before,
+  .home-page *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .home-page {
+    --mobile-hero-height: 100svh;
+  }
+
+  .home-page .hero-metric.lg-glass {
+    background: #111621;
+    border-color: rgb(255 255 255 / 0.12);
+  }
+
+  .home-page .hero-scene {
+    height: var(--mobile-hero-height);
+    min-height: var(--mobile-hero-height);
+    max-height: none;
+  }
+
+  .home-page :is(.hero-mobile-top, .hero-mobile-bottom) {
+    height: calc(var(--mobile-hero-height) / 2);
+  }
+
+  .home-page .marquee-track {
+    width: 100%;
+    justify-content: center;
+    white-space: normal;
+    transform: none;
+    backface-visibility: visible;
+  }
+
+  .home-page .marquee-track > div:first-child {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .home-page .marquee-track [aria-hidden="true"] {
+    display: none;
+  }
+
+  .home-page #about :is(.morph-frame, .morph-aura) {
+    border-radius: 60% 40% 70% 30% / 45% 60% 40% 55%;
+  }
+
+  .home-page #process .process-steps .select-none {
+    border-width: 2px;
+  }
+
+  .home-page #process .process-steps p {
+    font-weight: 400;
+  }
+
+  .home-page #reviews .reviews-track {
+    display: flex;
+    gap: 24px;
+    max-width: 38rem;
+    margin-inline: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    touch-action: auto;
+  }
+
+  .home-page #reviews .review-card {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto;
+  }
+
+  .home-page #reviews button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .home-page [data-scroll-reveal] {
+    transform: none;
+  }
+
+  .home-page #projects .grid > div {
+    opacity: 1;
+    transform: none;
+    translate: none;
+  }
+}
+
+/* Lock document scrolling only while the overlay is open. */
+html:has(> body > .home-page > .site-header[data-menu-open]),
+body:has(> .home-page > .site-header[data-menu-open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Reintroduce only local effects. Leave large surfaces and content at rest. */
+@media (width < 64rem) and (prefers-reduced-motion: no-preference) {
+  .home-page .site-header {
+    transition: translate 220ms ease-out !important;
+  }
+
+  .home-page .home-scroll-to-top {
+    transition: opacity 200ms ease-out, translate 200ms ease-out !important;
+  }
+
+  .home-page .hero-ticker[data-ticker-ready] .marquee-track {
+    width: max-content;
+    white-space: nowrap;
+    animation: continuousMarquee 38s linear infinite !important;
+  }
+
+  .home-page .hero-ticker[data-ticker-ready]:not([data-ticker-visible]) .marquee-track {
+    animation-play-state: paused !important;
+  }
+
+  .home-page .hero-ticker[data-ticker-ready] .marquee-track > div {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+
+  .home-page .hero-ticker[data-ticker-ready] .marquee-track span[aria-hidden="true"] {
+    display: inline-flex;
+  }
+
+  .home-page #about .morph-frame {
+    animation: morphDarkMatter 14s ease-in-out infinite alternate paused !important;
+  }
+
+  .home-page #about [data-portrait-visible] .morph-frame {
+    animation-play-state: running !important;
+  }
+
+  .home-page #specialization .format-icon {
+    transition: color 220ms ease-out, scale 220ms ease-out !important;
+  }
+
+  .home-page #specialization .format-ring {
+    transition: border-color 220ms ease-out !important;
+  }
+
+  .home-page #specialization .format-title,
+  .home-page #process .process-steps :is(h3, p) {
+    transition: color 220ms ease-out !important;
+  }
+
+  .home-page #process .process-steps .select-none {
+    transition: color 220ms ease-out, border-color 220ms ease-out, background-color 220ms ease-out,
+      opacity 220ms ease-out, scale 220ms ease-out !important;
+  }
+}
+
+@media (width < 64rem) and (height < 44rem) {
+  .home-page :is(.hero-scene, .hero-mobile-top, .hero-mobile-bottom) {
+    height: auto;
+  }
+
+  .home-page .hero-mobile-top {
+    min-height: 11rem;
+  }
+}

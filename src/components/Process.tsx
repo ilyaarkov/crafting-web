@@ -10,8 +10,9 @@ export const Process: React.FC = () => {
   const pinRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [svgPath, setSvgPath] = useState<string>('');
   const [totalLength, setTotalLength] = useState<number>(0);
-  const [snakeProgress, setSnakeProgress] = useState<number>(0);
-  const [tipCoord, setTipCoord] = useState<{ x: number; y: number } | null>(null);
+  const progressRef = useRef<SVGPathElement>(null);
+  const tipRef = useRef<SVGCircleElement>(null);
+  const activeStepsRef = useRef<boolean[]>([]);
   const [activeSteps, setActiveSteps] = useState<boolean[]>(() => t.process.steps.map(() => false));
 
   const steps = t.process.steps || [];
@@ -62,7 +63,8 @@ export const Process: React.FC = () => {
   }, [svgPath]);
 
   useEffect(() => {
-    let isTicking = false;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
 
     const handleScroll = () => {
       if (!containerRef.current) return;
@@ -76,63 +78,44 @@ export const Process: React.FC = () => {
 
       const triggerY = viewportH * 0.74;
 
-      const newActive = pinRefs.current.map((el) => {
-        if (!el) return false;
+      const positions = pinRefs.current.map((el) => {
+        if (!el) return Infinity;
         const rect = el.getBoundingClientRect();
-        return rect.top <= triggerY;
+        return rect.top + rect.height / 2;
       });
+      const newActive = positions.map((y) => y <= triggerY);
+      if (newActive.some((active, i) => active !== activeStepsRef.current[i])) {
+        activeStepsRef.current = newActive;
+        setActiveSteps(newActive);
+      }
 
-      setActiveSteps((prev) => {
-        let changed = false;
-        for (let i = 0; i < newActive.length; i++) {
-          if (prev[i] !== newActive[i]) {
-            changed = true;
-            break;
-          }
+      const first = positions[0];
+      const last = positions[positions.length - 1];
+      if (!pathRef.current || !progressRef.current || !totalLength || !(last > first)) return;
+
+      const start = Math.max(containerRect.top, first - 30);
+      const progress = Math.max(0, Math.min(1, (triggerY - start) / (last - start)));
+      const reduced = motion.matches;
+      const distance = totalLength * (reduced ? 1 : progress);
+      progressRef.current.setAttribute('stroke-dashoffset', String(totalLength - distance));
+
+      const tip = tipRef.current;
+      if (tip) {
+        const showTip = !reduced && progress > 0 && progress < 1;
+        if (showTip) {
+          const { x, y } = pathRef.current.getPointAtLength(distance);
+          tip.setAttribute('cx', String(x));
+          tip.setAttribute('cy', String(y));
         }
-        return changed ? newActive : prev;
-      });
-
-      const firstPin = pinRefs.current[0];
-      const lastPin = pinRefs.current[pinRefs.current.length - 1];
-      if (firstPin && lastPin) {
-        const firstPinRect = firstPin.getBoundingClientRect();
-        const lastPinRect = lastPin.getBoundingClientRect();
-        const startTrigger = firstPinRect.top;
-        const endTrigger = lastPinRect.top;
-        const range = endTrigger - startTrigger;
-
-        if (range > 0) {
-          const rawProgress = (triggerY - startTrigger) / range;
-          const clamped = Math.max(0, Math.min(1, rawProgress));
-
-          setSnakeProgress((prev) => (Math.abs(prev - clamped) > 0.005 ? clamped : prev));
-
-          if (pathRef.current && totalLength > 0) {
-            try {
-              const currentLen = totalLength * clamped;
-              if (currentLen > 0) {
-                const pt = pathRef.current.getPointAtLength(currentLen);
-                setTipCoord({ x: pt.x, y: pt.y });
-              } else {
-                setTipCoord(null);
-              }
-            } catch {
-              setTipCoord(null);
-            }
-          }
-        }
+        tip.setAttribute('visibility', showTip ? 'visible' : 'hidden');
       }
     };
 
     const onScroll = () => {
-      if (!isTicking) {
-        isTicking = true;
-        requestAnimationFrame(() => {
-          handleScroll();
-          isTicking = false;
-        });
-      }
+      if (!frame) frame = requestAnimationFrame(() => {
+        frame = 0;
+        handleScroll();
+      });
     };
 
     let resizeTimer: ReturnType<typeof setTimeout>;
@@ -146,6 +129,9 @@ export const Process: React.FC = () => {
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
+    motion.addEventListener('change', onScroll);
+    const observer = new ResizeObserver(onResize);
+    if (containerRef.current) observer.observe(containerRef.current);
 
     // Initial calculation after short render tick
     const initTimer = setTimeout(() => {
@@ -156,6 +142,9 @@ export const Process: React.FC = () => {
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
+      motion.removeEventListener('change', onScroll);
+      observer.disconnect();
+      cancelAnimationFrame(frame);
       clearTimeout(initTimer);
       clearTimeout(resizeTimer);
     };
@@ -177,60 +166,42 @@ export const Process: React.FC = () => {
         {/* Интерактивная траектория маршрута */}
         <div ref={containerRef} className="relative w-full">
           {/* SVG линия со световой дорожкой и фильтром свечения */}
-          <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible">
+          <svg aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none overflow-visible">
             <defs>
               <linearGradient id="routeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stopColor="#22d3ee" />
                 <stop offset="65%" stopColor="#38bdf8" />
                 <stop offset="100%" stopColor="#34d399" />
               </linearGradient>
-              <filter id="glowFilter" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="3" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
             </defs>
 
-            {/* Пунктирный контур пути */}
             {svgPath && (
-              <path
-                d={svgPath}
-                fill="none"
-                stroke="rgba(255, 255, 255, 0.12)"
-                strokeWidth="2.5"
-                strokeDasharray="5 5"
-              />
-            )}
-
-            {/* Активная светящаяся линия, заполняющаяся по мере скролла */}
-            {svgPath && totalLength > 0 && (
               <path
                 ref={pathRef}
                 d={svgPath}
                 fill="none"
-                stroke="url(#routeGradient)"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeDasharray={totalLength}
-                strokeDashoffset={totalLength * (1 - snakeProgress)}
-                filter="url(#glowFilter)"
-                className="transition-[stroke-dashoffset] duration-75 ease-out"
+                stroke="rgba(255, 255, 255, 0.15)"
+                strokeWidth="2"
+                strokeDasharray="5 5"
               />
             )}
-
-            {/* Движущаяся светящаяся точка на острие линии */}
-            {tipCoord && snakeProgress > 0.01 && (
-              <g transform={`translate(${tipCoord.x}, ${tipCoord.y})`}>
-                <circle r="6" fill="#ffffff" filter="url(#glowFilter)" />
-                <circle r="2.5" fill="#22d3ee" />
-              </g>
+            {svgPath && totalLength > 0 && (
+              <path
+                ref={progressRef}
+                d={svgPath}
+                fill="none"
+                stroke="url(#routeGradient)"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeDasharray={totalLength}
+                strokeDashoffset={totalLength}
+              />
             )}
+            <circle ref={tipRef} r="4" fill="#a5f3fc" visibility="hidden" />
           </svg>
 
           {/* Список шагов: компактные отступы (space-y-8 sm:space-y-10 lg:space-y-12) */}
-          <div className="space-y-8 sm:space-y-10 lg:space-y-12 relative z-10">
+          <div className="process-steps space-y-8 sm:space-y-10 lg:space-y-12 relative z-10">
             {steps.map((step, idx) => {
               const isActive = activeSteps[idx];
               const isFinish = idx === steps.length - 1;

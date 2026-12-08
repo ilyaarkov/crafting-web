@@ -11,6 +11,7 @@ import { ContactForm } from '../../components/ContactForm';
 import { Footer } from '../../components/Footer';
 import { ScrollToTop } from '../../components/ScrollToTop';
 import { seoMeta } from '../seo';
+import '../../styles/HomeMobile.css';
 
 export function meta() {
   return seoMeta('/');
@@ -18,7 +19,7 @@ export function meta() {
 
 export default function HomeRoute() {
   return (
-    <div className="min-h-screen bg-site text-slate-100 flex flex-col font-sans selection:bg-cyan-500/20 selection:text-cyan-200">
+    <div className="home-page min-h-screen bg-site text-slate-100 flex flex-col font-sans selection:bg-cyan-500/20 selection:text-cyan-200">
       <Header />
       <main className="flex-1">
         <Hero />

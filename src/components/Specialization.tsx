@@ -117,6 +117,7 @@ export const Specialization: React.FC = () => {
                 <article
                   key={format.id}
                   id={`format-${format.id}`}
+                  data-format-active={isActive || undefined}
                   ref={(element) => {
                     formatRefs.current[index] = element;
                   }}
@@ -124,12 +125,12 @@ export const Specialization: React.FC = () => {
                 >
                   <div className="flex items-start gap-5 sm:gap-7">
                     <div
-                      className={`relative mt-1 flex h-12 w-12 shrink-0 items-center justify-center transition-all duration-500 ease-out motion-reduce:transition-none sm:h-14 sm:w-14 ${
+                      className={`format-icon relative mt-1 flex h-12 w-12 shrink-0 items-center justify-center transition-all duration-500 ease-out motion-reduce:transition-none sm:h-14 sm:w-14 ${
                         isActive ? 'scale-100 text-cyan-200' : 'scale-95 text-slate-500 group-hover:text-slate-300'
                       }`}
                     >
                       <div
-                        className={`absolute inset-0 rounded-full border transition-all duration-500 motion-reduce:transition-none ${
+                        className={`format-ring absolute inset-0 rounded-full border transition-all duration-500 motion-reduce:transition-none ${
                           isActive ? 'rotate-45 border-cyan-300/40' : 'rotate-0 border-white/10'
                         }`}
                         aria-hidden="true"
@@ -139,7 +140,7 @@ export const Specialization: React.FC = () => {
 
                     <div className="max-w-2xl pt-0.5">
                       <h3
-                        className={`text-xl font-bold leading-snug tracking-tight transition-colors duration-300 sm:text-2xl lg:text-3xl ${
+                        className={`format-title text-xl font-bold leading-snug tracking-tight transition-colors duration-300 sm:text-2xl lg:text-3xl ${
                           isActive ? 'text-white' : 'text-slate-300 group-hover:text-white'
                         }`}
                       >
