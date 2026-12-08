@@ -12,7 +12,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="theme-color" content="#06080c" />
-        <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Илья Арьков" />
         <meta property="og:locale" content="ru_RU" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -43,7 +42,7 @@ function ScrollRevealObserver({ routeKey }: { routeKey: string }) {
     const candidates = Array.from(document.querySelectorAll<HTMLElement>(
       'main section, main article, main .grid > div, main [class*="glass-panel"], main > div[class*="max-w-"] > div:not(.absolute), footer'
     )).filter((element) =>
-      !element.closest('.hero-scene, [aria-hidden="true"]') &&
+      !element.closest('.hero-scene, [aria-hidden="true"], [data-static-content]') &&
       !element.classList.contains('absolute')
     );
 

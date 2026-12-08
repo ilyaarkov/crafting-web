@@ -47,13 +47,9 @@ export interface Translations {
     title: string;
     subtitle: string;
     bioParagraph1: string;
-    bioParagraph2: string;
     bioParagraph3: string;
     bioParagraph4: string;
-    businessReasonsTitle: string;
-    businessReasons: string[];
-    businessNeedsTitle: string;
-    businessNeeds: string[];
+    businessArticleLabel: string;
     locationRole: string;
     socials: {
       name: string;
@@ -303,13 +299,9 @@ export const translations: Record<Language, Translations> = {
       subtitle: 'Кто я, мой подход к\u00A0делу и\u00A0почему со\u00A0мной комфортно работать',
       locationRole: 'Веб-разработчик · Создаю современные цифровые решения для\u00A0людей и\u00A0бизнеса',
       bioParagraph1: 'Привет! Меня зовут Илья. Я занимаюсь разработкой сайтов для экспертов и малого бизнеса. Моя задача – не просто создать красивые страницы, а разобраться в задачах вашего бизнеса и найти решения, которые действительно принесут пользу.',
-      bioParagraph2: 'Тогда вы в правильном месте!',
       bioParagraph3: 'Перед тем как приступить к разработке, мы проведём созвон, выявим потребности и точки роста, проработаем структуру и создадим цифровое решение именно для вас. После запуска я остаюсь на связи и помогаю поддерживать сайт в порядке, обновлять информацию и постепенно развивать его.',
       bioParagraph4: 'Мне нравится превращать идеи в работающие проекты, а проекты – в прибыльный бизнес. Моя цель – сделать это с вашей идеей!',
-      businessReasonsTitle: 'Для чего вашему бизнесу сайт?',
-      businessReasons: ['Полностью отдельный канал продаж.', 'Сайты индексируются в Google, Яндексе и даже в ChatGPT.', 'Прогрев существующих клиентов с помощью ознакомительных или продающих страниц, которыми можно поделиться.', 'Электронная коммерция и оплата прямо на сайте.'],
-      businessNeedsTitle: 'Если вам нужно:',
-      businessNeeds: ['Построить бренд с нуля.', 'Настроить базовые воронки.', 'Стать видимым в интернете.', 'Начать развивать SEO/GEO.', 'Создать продающие контентные страницы под товар или услугу.'],
+      businessArticleLabel: 'Зачем бизнесу сайт и когда можно без него?',
       socials: [
         { name: 'Threads', url: 'https://threads.net/@ilyaarkovdotcom' },
         { name: 'Instagram', url: 'https://instagram.com/ilyaarkovdotcom?vrfl=eHpjcnZrMDgzNThu&utm_source=qr' },
@@ -950,13 +942,9 @@ export const translations: Record<Language, Translations> = {
       subtitle: 'Who I am, my philosophy, and\u00A0why clients enjoy collaborating with\u00A0me',
       locationRole: 'Web Developer · Crafting modern digital solutions for\u00A0creators and\u00A0businesses',
       bioParagraph1: 'Hi! My name is Ilya. I build websites for experts and small businesses. My job is not just to create attractive pages, but to understand your business goals and find solutions that bring real value.',
-      bioParagraph2: 'Then you are in the right place!',
       bioParagraph3: 'Before development begins, we will have a call, identify your needs and growth opportunities, plan the structure, and create a digital solution tailored to you. After launch, I stay in touch and help keep the site in good shape, update its information, and grow it over time.',
       bioParagraph4: 'I enjoy turning ideas into working projects, and projects into profitable businesses. My goal is to do that with your idea!',
-      businessReasonsTitle: 'What can a website do for your business?',
-      businessReasons: ['Create a fully independent sales channel.', 'Help customers find you through Google, Yandex, and even ChatGPT.', 'Nurture existing customers with informative or sales pages you can share.', 'Support e-commerce and payments directly on your site.'],
-      businessNeedsTitle: 'If you want to:',
-      businessNeeds: ['Build a brand from scratch.', 'Set up basic sales funnels.', 'Become visible online.', 'Start growing your SEO/GEO presence.', 'Create persuasive content pages for a product or service.'],
+      businessArticleLabel: 'Why does a business need a website, and when can it do without one?',
       socials: [
         { name: 'Threads', url: 'https://threads.net/@ilyaarkovdotcom' },
         { name: 'Instagram', url: 'https://instagram.com/ilyaarkovdotcom?vrfl=eHpjcnZrMDgzNThu&utm_source=qr' },

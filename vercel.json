@@ -3,6 +3,10 @@
   "outputDirectory": "build/client",
   "rewrites": [
     {
+      "source": "/blog/why-small-business-needs-a-website",
+      "destination": "/blog/why-small-business-needs-a-website/index.html"
+    },
+    {
       "source": "/techstack",
       "destination": "/techstack/index.html"
     },

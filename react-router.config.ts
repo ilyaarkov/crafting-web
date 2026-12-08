@@ -2,11 +2,13 @@ import { copyFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Config } from '@react-router/dev/config';
 import { PROJECTS_DATA } from './src/data/projectsData';
+import { businessWebsiteArticle } from './src/data/businessWebsiteArticleMeta';
 
 const SITE_URL = 'https://ilyaarkov.com';
 
 const prerenderPaths = [
   '/',
+  businessWebsiteArticle.path,
   '/techstack',
   '/portfolio',
   '/policy',
