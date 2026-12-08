@@ -51,15 +51,12 @@ export const Process: React.FC = () => {
         turnY = Math.min(p2.y, Math.max(p1.y, mobileText.bottom - containerRect.top + 8));
         d += ` V ${turnY}`;
 
-        // Join two rounded turns before the final vertical approach to the pin.
-        const entryY = p2.y - p2.radiusY - 12;
-        const dx = p2.x - p1.x;
-        const rx = Math.abs(dx) / 2;
-        const ry = (entryY - turnY) / 2;
-        if (rx > 0 && ry > 0) {
-          const sweep = dx > 0 ? 0 : 1;
-          d += ` A ${rx} ${ry} 0 0 ${sweep} ${p1.x + dx / 2} ${turnY + ry}`;
-          d += ` A ${rx} ${ry} 0 0 ${1 - sweep} ${p2.x} ${entryY} V ${p2.y}`;
+        const entryY = p2.y - p2.radiusY - 8;
+        const bendHeight = entryY - turnY;
+        if (p1.x !== p2.x && bendHeight > 0) {
+          // Use one sweep with vertical tangents at both ends.
+          const handle = bendHeight * 0.58;
+          d += ` C ${p1.x} ${turnY + handle}, ${p2.x} ${entryY - handle}, ${p2.x} ${entryY} V ${p2.y}`;
           continue;
         }
       }
@@ -232,7 +229,7 @@ export const Process: React.FC = () => {
                 return (
                   <div
                     key={idx}
-                    className="w-full flex flex-col items-center text-center pt-10 md:pt-2"
+                    className="w-full flex flex-col items-center text-center pt-20 md:pt-2"
                   >
                     <div
                       ref={(el) => {
