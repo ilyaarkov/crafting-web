@@ -1,7 +1,6 @@
 import React, { useLayoutEffect } from 'react';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from 'react-router';
 import { LanguageProvider } from '../context/LanguageContext';
-import { businessWebsiteArticle } from '../data/businessWebsiteArticleMeta';
 import '../index.css';
 
 const FONTS_URL = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap';
@@ -103,10 +102,9 @@ function ScrollRevealObserver({ routeKey }: { routeKey: string }) {
 
 export default function App() {
   const { pathname } = useLocation();
-  const isRussianArticle = pathname.replace(/\/$/, '') === businessWebsiteArticle.path;
 
   return (
-    <LanguageProvider documentLanguage={isRussianArticle ? 'ru' : undefined}>
+    <LanguageProvider>
       <Outlet />
       <ScrollRevealObserver routeKey={pathname} />
     </LanguageProvider>

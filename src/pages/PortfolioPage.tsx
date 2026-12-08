@@ -3,7 +3,6 @@ import { useLanguage } from '../context/LanguageContext';
 import {
   ArrowLeft,
   ArrowRight,
-  Globe,
   Layers,
   Smartphone,
   UserCheck,
@@ -11,6 +10,7 @@ import {
   Mail,
 } from 'lucide-react';
 import { MacBrowserFrame } from '../components/MacBrowserFrame';
+import { PageContactLink, PageLanguageButton } from '../components/PageHeaderActions';
 import { PROJECTS_DATA } from '../data/projectsData';
 
 interface PortfolioPageProps {
@@ -33,7 +33,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   onNavigateHome,
   onNavigateProject,
 }) => {
-  const { t, lang, setLang } = useLanguage();
+  const { t, lang } = useLanguage();
 
   useEffect(() => {
     const origTitle = document.title;
@@ -43,10 +43,6 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
       document.title = origTitle;
     };
   }, [lang]);
-
-  const toggleLanguage = () => {
-    setLang(lang === 'ru' ? 'en' : 'ru');
-  };
 
   const projects = t.projects.items || [];
 
@@ -81,27 +77,8 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
               <span>{lang === 'ru' ? 'На главную' : 'Back to Home'}</span>
             </button>
 
-            {/* Переключатель языка */}
-            <button
-              onClick={toggleLanguage}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-full border border-white/10 hover:border-cyan-400/40 bg-white/5 text-xs font-mono font-semibold text-slate-300 hover:text-white transition-all cursor-pointer"
-              title={lang === 'ru' ? 'Switch to English' : 'Переключить на русский'}
-            >
-              <Globe className="w-3.5 h-3.5 text-cyan-400" />
-              <span>{lang.toUpperCase()}</span>
-            </button>
-
-            {/* CTA кнопка "Обсудить проект" с фирменным стилем hover */}
-            <a
-              href="/#contact"
-              className="group relative hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-cyan-400/40 bg-gradient-to-r from-cyan-950/70 to-blue-950/70 text-xs sm:text-sm font-semibold text-white overflow-hidden transition-all duration-300 hover:border-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] cursor-pointer"
-            >
-              <span className="absolute inset-0 w-full h-full bg-cyan-400 -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out rounded-full pointer-events-none" />
-              <span className="relative z-10 transition-colors duration-300 group-hover:text-slate-950">
-                {t.header.cta}
-              </span>
-              <ArrowRight className="relative z-10 w-4 h-4 transition-all duration-300 group-hover:text-slate-950 group-hover:translate-x-0.5" />
-            </a>
+            <PageLanguageButton />
+            <PageContactLink />
           </div>
         </div>
       </header>

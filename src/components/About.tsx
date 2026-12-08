@@ -164,11 +164,11 @@ export const About: React.FC = () => {
           </div>
 
           <div className="space-y-4 text-base leading-relaxed text-slate-300 lg:col-span-8">
-            <p className="font-semibold text-white sm:text-lg">{t.about.introduction}</p>
-            <p className="text-pretty">{t.about.approach}</p>
+            <p className="font-semibold text-white sm:text-lg">{t.about.bioParagraph1}</p>
+            <p className="text-pretty">{t.about.bioParagraph3}</p>
+            <p className="text-pretty">{t.about.bioParagraph4}</p>
             <Link
               to={businessWebsiteArticle.path}
-              hrefLang="ru"
               className="inline-flex min-h-11 items-center gap-2 rounded-sm py-2 font-medium text-cyan-300 underline decoration-cyan-300/45 underline-offset-4 hover:text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
             >
               <span>{t.about.businessArticleLabel}</span>

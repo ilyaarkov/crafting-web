@@ -46,8 +46,9 @@ export interface Translations {
   about: {
     title: string;
     subtitle: string;
-    introduction: string;
-    approach: string;
+    bioParagraph1: string;
+    bioParagraph3: string;
+    bioParagraph4: string;
     businessArticleLabel: string;
     locationRole: string;
     socials: {
@@ -297,9 +298,10 @@ export const translations: Record<Language, Translations> = {
       title: 'Создаю сайты как ремесленник – с\u00A0вниманием к\u00A0каждой детали',
       subtitle: 'Кто я, мой подход к\u00A0делу и\u00A0почему со\u00A0мной комфортно работать',
       locationRole: 'Веб-разработчик · Создаю современные цифровые решения для\u00A0людей и\u00A0бизнеса',
-      introduction: 'Привет! Меня зовут Илья. Я разрабатываю сайты для экспертов и малого бизнеса.',
-      approach: 'На первом созвоне разбираемся, что сайт должен помочь клиенту сделать: выбрать услугу, записаться или оформить заказ. От этого зависит, какие страницы понадобятся. После запуска я остаюсь на связи, помогаю обновлять информацию и развивать сайт.',
-      businessArticleLabel: 'Зачем малому бизнесу сайт и когда можно без него?',
+      bioParagraph1: 'Привет! Меня зовут Илья. Я занимаюсь разработкой сайтов для экспертов и малого бизнеса. Моя задача – не просто создать красивые страницы, а разобраться в задачах вашего бизнеса и найти решения, которые действительно принесут пользу.',
+      bioParagraph3: 'Перед тем как приступить к разработке, мы проведём созвон, выявим потребности и точки роста, проработаем структуру и создадим цифровое решение именно для вас. После запуска я остаюсь на связи и помогаю поддерживать сайт в порядке, обновлять информацию и постепенно развивать его.',
+      bioParagraph4: 'Мне нравится превращать идеи в работающие проекты, а проекты – в прибыльный бизнес. Моя цель – сделать это с вашей идеей!',
+      businessArticleLabel: 'Зачем бизнесу сайт и когда можно без него?',
       socials: [
         { name: 'Threads', url: 'https://threads.net/@ilyaarkovdotcom' },
         { name: 'Instagram', url: 'https://instagram.com/ilyaarkovdotcom?vrfl=eHpjcnZrMDgzNThu&utm_source=qr' },
@@ -939,9 +941,10 @@ export const translations: Record<Language, Translations> = {
       title: 'Crafting websites as a digital craftsman – with\u00A0attention to\u00A0every detail',
       subtitle: 'Who I am, my philosophy, and\u00A0why clients enjoy collaborating with\u00A0me',
       locationRole: 'Web Developer · Crafting modern digital solutions for\u00A0creators and\u00A0businesses',
-      introduction: 'Hi, I’m Ilya. I build websites for independent professionals and small businesses.',
-      approach: 'On our first call, we work out what the website should help your customers do: choose a service, book an appointment, or place an order. That tells us which pages you need. After launch, I stay in touch to help keep the site up to date and develop it further.',
-      businessArticleLabel: 'Why does a small business need a website? (In Russian)',
+      bioParagraph1: 'Hi! My name is Ilya. I build websites for experts and small businesses. My job is not just to create attractive pages, but to understand your business goals and find solutions that bring real value.',
+      bioParagraph3: 'Before development begins, we will have a call, identify your needs and growth opportunities, plan the structure, and create a digital solution tailored to you. After launch, I stay in touch and help keep the site in good shape, update its information, and grow it over time.',
+      bioParagraph4: 'I enjoy turning ideas into working projects, and projects into profitable businesses. My goal is to do that with your idea!',
+      businessArticleLabel: 'Why does a business need a website, and when can it do without one?',
       socials: [
         { name: 'Threads', url: 'https://threads.net/@ilyaarkovdotcom' },
         { name: 'Instagram', url: 'https://instagram.com/ilyaarkovdotcom?vrfl=eHpjcnZrMDgzNThu&utm_source=qr' },
