@@ -1,13 +1,19 @@
 import type { MetaDescriptor } from 'react-router';
+import { businessWebsiteArticle } from '../data/businessWebsiteArticleMeta';
 
 export const SITE_URL = 'https://ilyaarkov.com';
 const DEFAULT_IMAGE = '/images/og-preview-usd.png';
 const DEFAULT_DESCRIPTION = 'Современные сайты для экспертов, малого бизнеса и организаций. Напрямую с разработчиком.';
 
-export const ROUTE_SEO: Record<string, { title: string; description: string; ogImage?: string }> = {
+export const ROUTE_SEO: Record<string, { title: string; description: string; ogImage?: string; ogType?: 'article' }> = {
   '/': {
     title: 'Илья Арьков – Разработка сайтов для экспертов и бизнеса',
     description: DEFAULT_DESCRIPTION,
+  },
+  [businessWebsiteArticle.path]: {
+    title: businessWebsiteArticle.seoTitle,
+    description: businessWebsiteArticle.description,
+    ogType: 'article',
   },
   '/techstack': {
     title: 'Стек технологий – Илья Арьков',
@@ -60,6 +66,7 @@ export function seoMeta(path: string): MetaDescriptor[] {
   return [
     { title: seo.title },
     { name: 'description', content: seo.description },
+    { property: 'og:type', content: seo.ogType ?? 'website' },
     { property: 'og:title', content: seo.title },
     { property: 'og:description', content: seo.description },
     { property: 'og:url', content: url },

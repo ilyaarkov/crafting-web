@@ -1,6 +1,7 @@
 import React, { useLayoutEffect } from 'react';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from 'react-router';
 import { LanguageProvider } from '../context/LanguageContext';
+import { businessWebsiteArticle } from '../data/businessWebsiteArticleMeta';
 import '../index.css';
 
 const FONTS_URL = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap';
@@ -12,7 +13,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="theme-color" content="#06080c" />
-        <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Илья Арьков" />
         <meta property="og:locale" content="ru_RU" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -43,7 +43,7 @@ function ScrollRevealObserver({ routeKey }: { routeKey: string }) {
     const candidates = Array.from(document.querySelectorAll<HTMLElement>(
       'main section, main article, main .grid > div, main [class*="glass-panel"], main > div[class*="max-w-"] > div:not(.absolute), footer'
     )).filter((element) =>
-      !element.closest('.hero-scene, [aria-hidden="true"]') &&
+      !element.closest('.hero-scene, [aria-hidden="true"], [data-static-content]') &&
       !element.classList.contains('absolute')
     );
 
@@ -103,9 +103,10 @@ function ScrollRevealObserver({ routeKey }: { routeKey: string }) {
 
 export default function App() {
   const { pathname } = useLocation();
+  const isRussianArticle = pathname.replace(/\/$/, '') === businessWebsiteArticle.path;
 
   return (
-    <LanguageProvider>
+    <LanguageProvider documentLanguage={isRussianArticle ? 'ru' : undefined}>
       <Outlet />
       <ScrollRevealObserver routeKey={pathname} />
     </LanguageProvider>

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { UserCheck } from 'lucide-react';
+import { ArrowUpRight, UserCheck } from 'lucide-react';
+import { Link } from 'react-router';
+import { businessWebsiteArticle } from '../data/businessWebsiteArticleMeta';
 
 export const About: React.FC = () => {
   const { t, lang } = useLanguage();
@@ -106,10 +108,10 @@ export const About: React.FC = () => {
         </div>
 
         {/* Главный блок: Фотография с эффектом темной материи (слева) + Авторский текст (справа) */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-start mb-12 sm:mb-16">
-          {/* Фото слева: органический изменяющийся контур «темная материя» без двойных коробок */}
-          <div className="md:col-span-4 flex justify-center">
-            <div className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-14">
+          {/* Фото и ссылки на соцсети */}
+          <div className="flex flex-col items-center gap-5 lg:col-span-4">
+            <div className="relative aspect-square w-full max-w-64 sm:max-w-72 lg:max-w-80">
               {/* Сияющий ореол темной материи вокруг контура */}
               <div className="morph-aura absolute -inset-2 bg-gradient-to-tr from-cyan-500/30 via-sky-500/20 to-blue-600/30 blur-xl pointer-events-none" />
 
@@ -140,51 +142,38 @@ export const About: React.FC = () => {
                 )}
               </div>
             </div>
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              {t.about.socials.map((social) => {
+                const brand = socialIcons[social.name];
+                if (!brand) return null;
+
+                return (
+                  <a
+                    key={social.name}
+                    href={social.url.startsWith('http') ? social.url : `https://${social.url}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.name}
+                    className={`w-11 h-11 rounded-full flex items-center justify-center bg-white/[0.03] backdrop-blur-md border border-white/10 text-slate-400 transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer ${brand.hoverClasses}`}
+                  >
+                    {brand.icon}
+                  </a>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Текст справа: искреннее обращение без слопов и шаблонных списков */}
-          <div className="md:col-span-8 space-y-4 text-slate-200 text-sm sm:text-base leading-relaxed">
-            <p className="text-white font-semibold text-base sm:text-lg">
-              {t.about.bioParagraph1}
-            </p>
-            <div>
-              <h3 className="text-white font-semibold mb-2">{t.about.businessReasonsTitle}</h3>
-              <ul className="list-disc pl-5 space-y-1 text-slate-300 [text-wrap:pretty]">
-                {t.about.businessReasons.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-white font-semibold mb-2">{t.about.businessNeedsTitle}</h3>
-              <ul className="list-disc pl-5 space-y-1 text-slate-300 [text-wrap:pretty]">
-                {t.about.businessNeeds.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </div>
-            <p className="text-slate-300 [text-wrap:pretty]">{t.about.bioParagraph2}</p>
-            <p className="text-slate-300 [text-wrap:pretty]">{t.about.bioParagraph3}</p>
-            <p className="text-cyan-300/90 font-medium pt-1 [text-wrap:pretty]">{t.about.bioParagraph4}</p>
-          </div>
-        </div>
-
-        {/* Ссылки на соц. сети: круглые прозрачные/стеклянные иконки по центру ниже, окрашивающиеся в свои цвета при наведении */}
-        <div className="flex flex-col items-center justify-center pt-2">
-          <div className="flex items-center justify-center gap-3.5 sm:gap-4 flex-wrap">
-            {t.about.socials.map((social, idx) => {
-              const brand = socialIcons[social.name];
-              if (!brand) return null;
-
-              return (
-                <a
-                  key={idx}
-                  href={social.url.startsWith('http') ? social.url : `https://${social.url}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                  className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center bg-white/[0.03] backdrop-blur-md border border-white/10 text-slate-400 transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer ${brand.hoverClasses}`}
-                >
-                  {brand.icon}
-                </a>
-              );
-            })}
+          <div className="space-y-4 text-base leading-relaxed text-slate-300 lg:col-span-8">
+            <p className="font-semibold text-white sm:text-lg">{t.about.introduction}</p>
+            <p className="text-pretty">{t.about.approach}</p>
+            <Link
+              to={businessWebsiteArticle.path}
+              hrefLang="ru"
+              className="inline-flex min-h-11 items-center gap-2 rounded-sm py-2 font-medium text-cyan-300 underline decoration-cyan-300/45 underline-offset-4 hover:text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+            >
+              <span>{t.about.businessArticleLabel}</span>
+              <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>

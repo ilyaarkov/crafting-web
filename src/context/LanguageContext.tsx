@@ -9,14 +9,13 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const LanguageProvider: React.FC<{ children: React.ReactNode; documentLanguage?: Language }> = ({ children, documentLanguage }) => {
   const [lang, setLangState] = useState<Language>('ru');
 
   const setLang = (newLang: Language) => {
     setLangState(newLang);
     if (typeof window !== 'undefined') {
       localStorage.setItem('preferred_language', newLang);
-      document.documentElement.lang = newLang;
     }
   };
 
@@ -28,8 +27,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
+    document.documentElement.lang = documentLanguage ?? lang;
+  }, [documentLanguage, lang]);
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, t: translations[lang] }}>
