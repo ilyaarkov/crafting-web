@@ -51,7 +51,7 @@ export const Pricing: React.FC = () => {
 
         {/* Коротко: вилка цен */}
         <div className="relative glass-panel rounded-2xl sm:rounded-3xl p-6 sm:p-8 mb-8 sm:mb-10 overflow-hidden">
-          <div className="absolute -top-10 -right-10 w-40 h-40 bg-cyan-500/10 blur-[60px] rounded-full pointer-events-none" />
+          <div aria-hidden="true" className="hidden lg:block absolute -top-10 -right-10 w-40 h-40 bg-cyan-500/10 blur-[60px] rounded-full pointer-events-none" />
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
             <div className="shrink-0">
               <div className="text-[11px] sm:text-xs font-semibold text-cyan-400 uppercase tracking-widest mb-2">

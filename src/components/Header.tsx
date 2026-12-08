@@ -6,46 +6,62 @@ import { Menu, X, ArrowUpRight, Globe } from 'lucide-react';
 export const Header: React.FC = () => {
   const { lang, setLang, t } = useLanguage();
   const [isVisible, setIsVisible] = useState(true);
-  const [hasTouchScreen, setHasTouchScreen] = useState(() =>
-    typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0
-  );
-  const lastScrollY = useRef(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const updateTouchCapability = () => {
-      setHasTouchScreen(navigator.maxTouchPoints > 0);
-    };
-
-    updateTouchCapability();
-    window.addEventListener('pointerdown', updateTouchCapability, { once: true, passive: true });
-    return () => window.removeEventListener('pointerdown', updateTouchCapability);
-  }, []);
-
-  useEffect(() => {
+    let lastScrollY = Math.max(0, window.scrollY);
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      setHasScrolled(currentScrollY > 20);
-
-      if (hasTouchScreen) {
+      const y = Math.max(0, window.scrollY);
+      if (mobileMenuOpen) return;
+      setHasScrolled(y > 20);
+      if (y <= 80 || y < lastScrollY - 5) {
         setIsVisible(true);
+      } else if (y > lastScrollY + 5) {
+        setIsVisible(false);
       } else {
-        if (currentScrollY > lastScrollY.current && currentScrollY > 80) {
-          setIsVisible(false);
-          setMobileMenuOpen(false);
-        } else {
-          setIsVisible(true);
-        }
+        return;
       }
-
-      lastScrollY.current = currentScrollY;
+      lastScrollY = y;
     };
 
+    const initFrame = requestAnimationFrame(handleScroll);
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [hasTouchScreen]);
+    return () => {
+      cancelAnimationFrame(initFrame);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const header = headerRef.current;
+    const toggle = toggleRef.current;
+    const desktop = window.matchMedia('(width >= 80rem)');
+    const pageContent = Array.from(header?.parentElement?.querySelectorAll<HTMLElement>(
+      ':scope > main, :scope > footer, :scope > .home-scroll-to-top',
+    ) ?? []).filter((element) => !element.inert);
+    pageContent.forEach((element) => { element.inert = true; });
+    menuRef.current?.querySelector('a')?.focus({ preventScroll: true });
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileMenuOpen(false);
+    };
+    const onResize = () => {
+      if (desktop.matches) setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', onResize);
+    return () => {
+      pageContent.forEach((element) => { element.inert = false; });
+      window.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', onResize);
+      if (!desktop.matches) toggle?.focus({ preventScroll: true });
+    };
+  }, [mobileMenuOpen]);
 
   const toggleLanguage = () => {
     setLang(lang === 'ru' ? 'en' : 'ru');
@@ -66,19 +82,32 @@ export const Header: React.FC = () => {
     e.preventDefault();
     setMobileMenuOpen(false);
     const offsetTop = element.getBoundingClientRect().top + window.scrollY - 90;
-    window.scrollTo({
-      top: offsetTop,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    requestAnimationFrame(() => {
+      window.scrollTo({
+        top: offsetTop,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
     });
   };
 
   return (
+    <>
+    {mobileMenuOpen && (
+      <div
+        className="fixed inset-0 z-[45] touch-none bg-black/35 xl:hidden"
+        aria-hidden="true"
+        onClick={() => setMobileMenuOpen(false)}
+      />
+    )}
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 transform ${
-        isVisible ? 'translate-y-0' : '-translate-y-full'
+      ref={headerRef}
+      data-menu-open={mobileMenuOpen || undefined}
+      inert={!isVisible && !mobileMenuOpen}
+      className={`site-header fixed top-0 left-0 right-0 z-50 transition-[translate] duration-300 motion-reduce:transition-none ${
+        isVisible || mobileMenuOpen ? 'translate-y-0' : '-translate-y-full'
       } ${hasScrolled ? 'pt-3 pb-2' : 'pt-5 pb-3'}`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
         <Glass
           className="site-header-glass flex items-center justify-between px-4 sm:px-6 py-3 rounded-full"
           data-scrolled={hasScrolled ? '' : undefined}
@@ -135,9 +164,13 @@ export const Header: React.FC = () => {
 
             {/* Mobile Hamburger Toggle */}
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              ref={toggleRef}
+              type="button"
+              onClick={() => setMobileMenuOpen((open) => !open)}
               className="xl:hidden flex min-h-11 min-w-11 items-center justify-center rounded-full bg-white/5 text-slate-300 hover:text-white border border-white/10"
-              aria-label={lang === 'ru' ? 'Открыть или закрыть меню' : 'Open or close navigation menu'}
+              aria-label={mobileMenuOpen
+                ? (lang === 'ru' ? 'Закрыть меню' : 'Close navigation menu')
+                : (lang === 'ru' ? 'Открыть меню' : 'Open navigation menu')}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
             >
@@ -148,11 +181,12 @@ export const Header: React.FC = () => {
 
         {/* Mobile Dropdown Menu */}
         <div
+          ref={menuRef}
           id="mobile-navigation"
           hidden={!mobileMenuOpen}
-          className={`xl:hidden mt-2 p-5 rounded-2xl glass-panel border border-white/10 shadow-2xl flex-col gap-4 animate-in fade-in slide-in-from-top-4 duration-200 ${mobileMenuOpen ? 'flex' : 'hidden'}`}
+          className={`absolute top-full inset-x-4 sm:inset-x-6 mt-2 max-h-[calc(100dvh-7rem)] touch-pan-y overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#0d1118]/95 p-5 shadow-2xl flex-col gap-4 ${mobileMenuOpen ? 'flex xl:hidden' : 'hidden'}`}
         >
-          <nav className="flex flex-col gap-3">
+          <nav aria-label={lang === 'ru' ? 'Навигация' : 'Navigation'} className="flex flex-col gap-3">
             {navItems.map((item, idx) => (
               <a
                 key={idx}
@@ -180,5 +214,6 @@ export const Header: React.FC = () => {
         </div>
       </div>
     </header>
+    </>
   );
 };

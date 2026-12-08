@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { ArrowUpRight, UserCheck } from 'lucide-react';
 import { Link } from 'react-router';
@@ -7,6 +7,17 @@ import { businessWebsiteArticle } from '../data/businessWebsiteArticleMeta';
 export const About: React.FC = () => {
   const { t, lang } = useLanguage();
   const [imgError, setImgError] = useState(false);
+  const portraitRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const portrait = portraitRef.current;
+    if (!portrait || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      portrait.toggleAttribute('data-portrait-visible', entry.isIntersecting);
+    }, { threshold: 0.1 });
+    observer.observe(portrait);
+    return () => observer.disconnect();
+  }, []);
 
   // Кастомные SVG иконки соцсетей для точного визуального соответствия брендам
   const socialIcons: Record<string, {
@@ -96,8 +107,8 @@ export const About: React.FC = () => {
       `}</style>
 
       {/* Мягкие фоновые световые акценты */}
-      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-cyan-500/10 blur-[130px] rounded-full pointer-events-none -z-10" />
-      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-sky-600/10 blur-[140px] rounded-full pointer-events-none -z-10" />
+      <div aria-hidden="true" className="hidden lg:block absolute top-1/4 -left-32 w-96 h-96 bg-cyan-500/10 blur-[130px] rounded-full pointer-events-none -z-10" />
+      <div aria-hidden="true" className="hidden lg:block absolute bottom-1/4 -right-32 w-96 h-96 bg-sky-600/10 blur-[140px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Заголовок секции */}
@@ -111,7 +122,7 @@ export const About: React.FC = () => {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-14">
           {/* Фото и ссылки на соцсети */}
           <div className="flex flex-col items-center gap-5 lg:col-span-4">
-            <div className="relative aspect-square w-full max-w-64 sm:max-w-72 lg:max-w-80">
+            <div ref={portraitRef} className="relative aspect-square w-full max-w-64 sm:max-w-72 lg:max-w-80">
               {/* Сияющий ореол темной материи вокруг контура */}
               <div className="morph-aura absolute -inset-2 bg-gradient-to-tr from-cyan-500/30 via-sky-500/20 to-blue-600/30 blur-xl pointer-events-none" />
 

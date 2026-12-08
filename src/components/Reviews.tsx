@@ -14,18 +14,40 @@ export const Reviews: React.FC = () => {
   const [index, setIndex] = useState(0);
   const [perView, setPerView] = useState(1);
   const [failedPhotos, setFailedPhotos] = useState<Record<string, boolean>>({});
+  const [nativeSwipe, setNativeSwipe] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
-
 
   const goTo = useCallback(
     (next: number) => {
+      if (!count) return;
+      if (nativeSwipe) {
+        const track = trackRef.current;
+        const card = track?.children[Math.min(count - 1, Math.max(0, next))];
+        if (track && card instanceof HTMLElement) {
+          track.scrollTo({
+            left: card.offsetLeft,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          });
+        }
+        return;
+      }
       setIndex(((next % count) + count) % count);
     },
-    [count],
+    [count, nativeSwipe],
   );
 
+  const handleTrackScroll = (event: React.UIEvent<HTMLDivElement>) => {
+    if (!nativeSwipe || !count) return;
+    const { scrollLeft, clientWidth } = event.currentTarget;
+    const next = Math.max(0, Math.min(count - 1, Math.round(scrollLeft / (clientWidth + GAP_PX))));
+    if (index !== next) setIndex(next);
+  };
+
   useEffect(() => {
+    const mobile = window.matchMedia('(width < 64rem)');
     const updatePerView = () => {
+      setNativeSwipe(mobile.matches);
       const width = window.innerWidth;
       setPerView(width >= 1100 ? 4 : width >= 700 ? 3 : 1);
     };
@@ -37,11 +59,11 @@ export const Reviews: React.FC = () => {
 
   // Таймер перезапускается при каждой смене индекса, поэтому ручное листание сбрасывает автолистание
   useEffect(() => {
-    if (count < 2) return;
+    if (count < 2 || nativeSwipe) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setTimeout(() => goTo(index + 1), AUTOPLAY_MS);
     return () => window.clearTimeout(timer);
-  }, [index, count, goTo]);
+  }, [index, count, goTo, nativeSwipe]);
 
   // Позиция каждой карточки относительно активной; карточки по кругу, поэтому переход без скачка
   const placement = (i: number) => {
@@ -56,11 +78,11 @@ export const Reviews: React.FC = () => {
   const dotLabel = (n: number) => (lang === 'ru' ? `Отзыв ${n + 1}` : `Review ${n + 1}`);
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
+    if (!nativeSwipe) touchStartX.current = e.touches[0].clientX;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
+    if (nativeSwipe || touchStartX.current === null) return;
     const dx = e.changedTouches[0].clientX - touchStartX.current;
     touchStartX.current = null;
     if (Math.abs(dx) < SWIPE_THRESHOLD_PX) return;
@@ -79,8 +101,9 @@ export const Reviews: React.FC = () => {
         </div>
 
         <div
-          className="relative grid touch-pan-y"
-          style={{ gridTemplateColumns: '100%' }}
+          ref={trackRef}
+          className="reviews-track relative grid touch-pan-y grid-cols-1"
+          onScroll={handleTrackScroll}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -96,8 +119,8 @@ export const Reviews: React.FC = () => {
             return (
               <article
                 key={review.name}
-                aria-hidden={!visible}
-                className={`col-start-1 row-start-1 flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm transition-[transform,opacity] duration-700 ease-out motion-reduce:transition-none sm:p-6 ${
+                aria-hidden={!nativeSwipe && !visible ? true : undefined}
+                className={`review-card col-start-1 row-start-1 flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm transition-[transform,opacity] duration-700 ease-out motion-reduce:transition-none sm:p-6 ${
                   visible ? '' : 'pointer-events-none'
                 }`}
                 style={{
@@ -142,6 +165,7 @@ export const Reviews: React.FC = () => {
             <button
               type="button"
               onClick={() => goTo(index - 1)}
+              disabled={nativeSwipe && index === 0}
               aria-label={prevLabel}
               className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition-colors hover:border-white/25 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
             >
@@ -166,6 +190,7 @@ export const Reviews: React.FC = () => {
             <button
               type="button"
               onClick={() => goTo(index + 1)}
+              disabled={nativeSwipe && index === count - 1}
               aria-label={nextLabel}
               className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition-colors hover:border-white/25 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
             >
